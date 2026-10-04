@@ -1,0 +1,6 @@
+# Extra comparison: BM25 + both dense models fused with RRF.
+base: _defaults.yaml
+retrieval:
+  rankers: [bm25, dense]
+  dense:
+    models: [bge, e5]

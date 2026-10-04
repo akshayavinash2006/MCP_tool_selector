@@ -1,0 +1,4 @@
+# Needs >= 16 GB VRAM in bf16.
+base: _defaults.yaml
+llm: {model: Qwen/Qwen2.5-7B-Instruct}
+tokens: {tokenizer: Qwen/Qwen2.5-7B-Instruct}

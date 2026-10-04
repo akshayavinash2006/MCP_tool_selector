@@ -1,0 +1,2 @@
+Q1. Subnet 192.168.10.0/24 into 6 subnets.
+Q2. Compute the broadcast address for each.

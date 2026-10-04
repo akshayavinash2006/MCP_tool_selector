@@ -1,0 +1,31 @@
+{
+  "split": "dev",
+  "n_queries": 36,
+  "dense_recall_at_5": {
+    "bge": 0.8055555555555556,
+    "e5": 0.7361111111111112
+  },
+  "best_dense": "bge",
+  "fused_differs_from_both_inputs": 0.9444444444444444,
+  "rrf_grid_recall_at_5": {
+    "k=10,candidates=20": 0.7916666666666666,
+    "k=10,candidates=50": 0.8194444444444444,
+    "k=10,candidates=100": 0.8194444444444444,
+    "k=30,candidates=20": 0.7777777777777778,
+    "k=30,candidates=50": 0.75,
+    "k=30,candidates=100": 0.75,
+    "k=60,candidates=20": 0.7777777777777778,
+    "k=60,candidates=50": 0.75,
+    "k=60,candidates=100": 0.75,
+    "k=100,candidates=20": 0.7777777777777778,
+    "k=100,candidates=50": 0.75,
+    "k=100,candidates=100": 0.75
+  },
+  "rerank_depth_recall_at_5": {
+    "10": 0.75,
+    "20": 0.6527777777777778,
+    "30": 0.6805555555555556,
+    "50": 0.6527777777777778
+  },
+  "fallback_threshold": 0.003604904282838106
+}

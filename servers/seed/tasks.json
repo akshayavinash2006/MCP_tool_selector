@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {"task_id": "t_001", "title": "Submit DBMS lab record", "due": "2026-09-30", "priority": "high", "subject": "DBMS", "status": "open", "reminder": null},
+    {"task_id": "t_002", "title": "CN assignment 2 - subnetting problems", "due": "2026-10-02", "priority": "medium", "subject": "CN", "status": "open", "reminder": null},
+    {"task_id": "t_003", "title": "Read ML chapter on ensembles", "due": "2026-10-04", "priority": "low", "subject": "ML", "status": "open", "reminder": null},
+    {"task_id": "t_004", "title": "EL project weekly report", "due": "2026-10-01", "priority": "high", "subject": "Project", "status": "open", "reminder": null},
+    {"task_id": "t_005", "title": "Pay hostel mess fee", "due": "2026-09-27", "priority": "medium", "subject": "Personal", "status": "done", "reminder": null}
+  ]
+}

@@ -1,0 +1,4 @@
+# hybrid_rrf top-30 -> bge-reranker-base -> top-k.
+base: hybrid_rrf.yaml
+retrieval:
+  rerank: {enabled: true, top_n: 30}

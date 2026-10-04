@@ -1,0 +1,18 @@
+stage: retrieval
+configs:
+- bm25
+- dense_bge
+- dense_e5
+- hybrid_rrf
+- hybrid_rrf_all
+- hybrid_rerank
+- bm25_expansion
+- dense_bge_expansion
+- dense_e5_expansion
+- hybrid_rrf_expansion
+- hybrid_rerank_expansion
+- hybrid_rrf_decompose
+- hybrid_rerank_decompose
+- hybrid_rerank_expansion_decompose
+- hybrid_rerank_expansion_fallback
+- hybrid_rerank_expansion_tuned

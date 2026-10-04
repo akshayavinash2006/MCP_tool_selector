@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {"note_id": "n_001", "title": "DBMS Unit 3 - Normalization", "subject": "DBMS", "created": "2026-09-10",
+     "content": "1NF removes repeating groups. 2NF removes partial dependencies on a composite key. 3NF removes transitive dependencies. BCNF: every determinant is a candidate key. Worked example: Student(roll, course, instructor)."},
+    {"note_id": "n_002", "title": "DBMS - Transactions and ACID", "subject": "DBMS", "created": "2026-09-17",
+     "content": "Atomicity, consistency, isolation, durability. Schedules, conflict serializability, precedence graphs. Two-phase locking and strict 2PL."},
+    {"note_id": "n_003", "title": "CN - TCP congestion control", "subject": "CN", "created": "2026-09-12",
+     "content": "Slow start, congestion avoidance, fast retransmit, fast recovery. cwnd grows exponentially then linearly. AIMD."},
+    {"note_id": "n_004", "title": "OS - CPU scheduling", "subject": "OS", "created": "2026-09-08",
+     "content": "FCFS, SJF, SRTF, priority, round robin. Turnaround and waiting time. Convoy effect."},
+    {"note_id": "n_005", "title": "ML - Support vector machines", "subject": "ML", "created": "2026-09-20",
+     "content": "Maximum margin classifier, hinge loss, kernel trick (RBF, polynomial), soft margin with C."},
+    {"note_id": "n_006", "title": "TOC - Pushdown automata", "subject": "TOC", "created": "2026-09-22",
+     "content": "PDA = NFA + stack. Acceptance by final state vs empty stack. Equivalence with CFGs."},
+    {"note_id": "n_007", "title": "EL project - tool retrieval ideas", "subject": "Project", "created": "2026-09-25",
+     "content": "BM25 + dense hybrid, RRF fusion, cross-encoder rerank. Evaluate Recall@5 at 10 to 500 tools."}
+  ]
+}

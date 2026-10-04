@@ -1,0 +1,5 @@
+stage: agent
+configs:
+- baseline_all
+- hybrid_rerank_expansion_tuned
+- agent_prefetch

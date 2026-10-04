@@ -1,0 +1,4 @@
+# Smaller local model.
+base: _defaults.yaml
+llm: {model: Qwen/Qwen2.5-1.5B-Instruct}
+tokens: {tokenizer: Qwen/Qwen2.5-1.5B-Instruct}

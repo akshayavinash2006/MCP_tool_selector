@@ -1,0 +1,4 @@
+# Ablation: remove description expansion.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  expansion: {enabled: false}

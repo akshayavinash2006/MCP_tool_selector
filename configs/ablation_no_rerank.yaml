@@ -1,0 +1,4 @@
+# Ablation: remove the cross-encoder.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  rerank: {enabled: false}

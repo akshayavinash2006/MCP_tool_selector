@@ -1,0 +1,4 @@
+# +expansion
+base: dense_e5.yaml
+retrieval:
+  expansion: {enabled: true}

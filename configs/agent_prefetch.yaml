@@ -1,0 +1,3 @@
+# Retrieval agent variant: harness preloads the top-k before the first LLM call.
+base: hybrid_rerank_expansion_tuned.yaml
+agent: {mode: prefetch}

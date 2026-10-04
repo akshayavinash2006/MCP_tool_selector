@@ -1,0 +1,6 @@
+# e5 embeddings (query:/passage: prefixes) -> FAISS -> top-k.
+base: _defaults.yaml
+retrieval:
+  rankers: [dense]
+  dense:
+    models: [e5]

@@ -1,0 +1,4 @@
+# Deterministic heuristic stand-in for plumbing tests. Never report its numbers.
+base: _defaults.yaml
+llm: {provider: mock, model: mock}
+tokens: {tokenizer: 'tiktoken:cl100k_base'}

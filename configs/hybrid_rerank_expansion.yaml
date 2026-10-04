@@ -1,0 +1,4 @@
+# Full system (reference point for ablations).
+base: hybrid_rerank.yaml
+retrieval:
+  expansion: {enabled: true}

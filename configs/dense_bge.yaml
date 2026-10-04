@@ -1,0 +1,6 @@
+# bge embeddings -> FAISS cosine -> top-k.
+base: _defaults.yaml
+retrieval:
+  rankers: [dense]
+  dense:
+    models: [bge]

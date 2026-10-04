@@ -1,0 +1,4 @@
+# Ablation: remove BM25.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  rankers: [dense]

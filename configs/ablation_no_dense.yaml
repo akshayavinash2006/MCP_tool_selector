@@ -1,0 +1,4 @@
+# Ablation: remove dense retrieval.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  rankers: [bm25]

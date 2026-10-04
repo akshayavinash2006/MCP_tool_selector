@@ -1,0 +1,1679 @@
+[
+ {
+  "query_id": "q_001",
+  "text": "What classes do I have on Thursday? I'm in section B.",
+  "ground_truth": [
+   "timetable.get_classes_for_day"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_classes_for_day": {
+    "day": "thursday",
+    "section": "B"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_002",
+  "text": "Which lecture is next for section A after 11 o'clock?",
+  "ground_truth": [
+   "timetable.get_next_class"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_next_class": {
+    "section": "A"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_003",
+  "text": "When am I free on Wednesday between lectures?",
+  "ground_truth": [
+   "timetable.find_free_slots"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.find_free_slots": {
+    "day": "wednesday"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_004",
+  "text": "How many credits is Theory of Computation worth and who teaches it?",
+  "ground_truth": [
+   "timetable.get_course_info"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_005",
+  "text": "When is the DBMS internal test happening?",
+  "ground_truth": [
+   "timetable.get_exam_schedule"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_006",
+  "text": "When can I catch Dr. Meera Rao to clear my doubts?",
+  "ground_truth": [
+   "timetable.get_faculty_office_hours"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_faculty_office_hours": {
+    "faculty_name": "rao"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_007",
+  "text": "Book a slot to meet my professor on Friday at 3pm",
+  "ground_truth": [
+   "timetable.schedule_calendar_event"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_008",
+  "text": "What's on my personal calendar for October 1st?",
+  "ground_truth": [
+   "timetable.list_calendar_events"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_009",
+  "text": "Show me the full list of upcoming internals and quizzes",
+  "ground_truth": [
+   "timetable.get_exam_schedule"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_010",
+  "text": "Who takes the Computer Networks course and in which room?",
+  "ground_truth": [
+   "timetable.get_course_info"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_course_info": {
+    "course": "network"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_011",
+  "text": "Find what I wrote about TCP congestion control",
+  "ground_truth": [
+   "notes.search_notes"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.search_notes": {
+    "query": "congestion"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_012",
+  "text": "Open note n_004 and show me everything in it",
+  "ground_truth": [
+   "notes.read_note"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.read_note": {
+    "note_id": "n_004"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_013",
+  "text": "Jot this down for OS: deadlock needs mutual exclusion, hold and wait, no preemption and circular wait",
+  "ground_truth": [
+   "notes.create_note"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.create_note": {
+    "subject": "OS"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_014",
+  "text": "Which study notes have I saved for Machine Learning?",
+  "ground_truth": [
+   "notes.list_notes"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_015",
+  "text": "Add 'lossless join decomposition' at the end of my normalization note n_001",
+  "ground_truth": [
+   "notes.append_to_note"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.append_to_note": {
+    "note_id": "n_001"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_016",
+  "text": "Get rid of my pushdown automata note, n_006",
+  "ground_truth": [
+   "notes.delete_note"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "notes.delete_note": {
+    "note_id": "n_006"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_017",
+  "text": "Do I have anything written down about support vector machines?",
+  "ground_truth": [
+   "notes.search_notes"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_018",
+  "text": "Remind me to finish the OS assignment by Friday, it's high priority",
+  "ground_truth": [
+   "tasks.create_task"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "tasks.create_task": {
+    "priority": "high"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_019",
+  "text": "Put 'buy a lab coat' on my to-do list, low priority",
+  "ground_truth": [
+   "tasks.create_task"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "tasks.create_task": {
+    "priority": "low"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_020",
+  "text": "What's still pending on my to-do list?",
+  "ground_truth": [
+   "tasks.list_tasks"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_021",
+  "text": "Is anything due in the next 3 days?",
+  "ground_truth": [
+   "tasks.get_tasks_due"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "tasks.get_tasks_due": {
+    "within_days": 3
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_022",
+  "text": "I've submitted the DBMS lab record, tick off t_001",
+  "ground_truth": [
+   "tasks.complete_task"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "tasks.complete_task": {
+    "task_id": "t_001"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_023",
+  "text": "Push the deadline of t_002 to next Monday",
+  "ground_truth": [
+   "tasks.update_task"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "tasks.update_task": {
+    "task_id": "t_002"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_024",
+  "text": "Drop t_003 from my list entirely",
+  "ground_truth": [
+   "tasks.delete_task"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "tasks.delete_task": {
+    "task_id": "t_003"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_025",
+  "text": "Ping me tomorrow at 8am about t_004",
+  "ground_truth": [
+   "tasks.set_reminder"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "tasks.set_reminder": {
+    "task_id": "t_004"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_026",
+  "text": "What's the weather in Bengaluru tomorrow?",
+  "ground_truth": [
+   "utility.get_weather_forecast"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_weather_forecast": {
+    "city": "bengaluru"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_027",
+  "text": "Is it raining in Mumbai right now?",
+  "ground_truth": [
+   "utility.get_current_weather"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_current_weather": {
+    "city": "mumbai"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_028",
+  "text": "How bad is the pollution in Delhi today?",
+  "ground_truth": [
+   "utility.get_air_quality"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_air_quality": {
+    "city": "delhi"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_029",
+  "text": "What time does it get dark in Chennai today?",
+  "ground_truth": [
+   "utility.get_sunrise_sunset"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_sunrise_sunset": {
+    "city": "chennai"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_030",
+  "text": "Convert 50 USD to INR",
+  "ground_truth": [
+   "utility.convert_currency"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "utility.convert_currency": {
+    "amount": 50,
+    "from_currency": "USD",
+    "to_currency": "INR"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_031",
+  "text": "How many rupees would 120 euros get me?",
+  "ground_truth": [
+   "utility.convert_currency"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "utility.convert_currency": {
+    "amount": 120,
+    "from_currency": "EUR",
+    "to_currency": "INR"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_032",
+  "text": "What's the pound to dollar rate at the moment?",
+  "ground_truth": [
+   "utility.get_exchange_rate"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_exchange_rate": {
+    "base": "GBP",
+    "target": "USD"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_033",
+  "text": "Give me the 5-day outlook for Pune",
+  "ground_truth": [
+   "utility.get_weather_forecast"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_weather_forecast": {
+    "city": "pune",
+    "days": 5
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_034",
+  "text": "Show me what's inside semester5/dbms/lab_record.md",
+  "ground_truth": [
+   "filesystem.read_file"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_035",
+  "text": "Open both semester5/cn/assignment2.txt and projects/tool-retrieval/todo.txt at once",
+  "ground_truth": [
+   "filesystem.read_multiple_files"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_036",
+  "text": "Save a file called notes/ideas.txt with the text 'try query decomposition'",
+  "ground_truth": [
+   "filesystem.write_file"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_037",
+  "text": "In projects/tool-retrieval/README.md, change 'Hybrid' to 'Hybrid (BM25 + bge)'",
+  "ground_truth": [
+   "filesystem.edit_file"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_038",
+  "text": "Make a new folder semester5/os for my OS stuff",
+  "ground_truth": [
+   "filesystem.create_directory"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_039",
+  "text": "What's in my semester5 folder?",
+  "ground_truth": [
+   "filesystem.list_directory"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_040",
+  "text": "Are there any files with 'resume' in the name?",
+  "ground_truth": [
+   "filesystem.search_files"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_041",
+  "text": "Rename personal/resume.md to personal/resume_2026.md",
+  "ground_truth": [
+   "filesystem.move_file"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_042",
+  "text": "Open a bug on akshay-avinash/tool-retrieval saying the reranker crashes on empty input",
+  "ground_truth": [
+   "github.create_issue"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_043",
+  "text": "What open issues are there on akshay-avinash/tool-retrieval?",
+  "ground_truth": [
+   "github.list_issues"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_044",
+  "text": "Raise a PR on akshay-avinash/tool-retrieval from branch feature/e5 into main",
+  "ground_truth": [
+   "github.create_pull_request"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_045",
+  "text": "Leave a comment on issue #1 in akshay-avinash/tool-retrieval saying I'll take a look",
+  "ground_truth": [
+   "github.add_issue_comment"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_046",
+  "text": "Close issue 1 on akshay-avinash/tool-retrieval, it's fixed",
+  "ground_truth": [
+   "github.update_issue"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_047",
+  "text": "Look up GitHub projects about model context protocol",
+  "ground_truth": [
+   "github.search_repositories"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_048",
+  "text": "Show the latest commits on akshay-avinash/tool-retrieval",
+  "ground_truth": [
+   "github.list_commits"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_049",
+  "text": "Start a branch named exp/rrf-tuning in akshay-avinash/tool-retrieval",
+  "ground_truth": [
+   "github.create_branch"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_050",
+  "text": "Grab the text from https://modelcontextprotocol.io",
+  "ground_truth": [
+   "fetch.fetch"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_051",
+  "text": "Pull the page https://en.wikipedia.org/wiki/Okapi_BM25 and show me its contents",
+  "ground_truth": [
+   "fetch.fetch"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_052",
+  "text": "From the university database, which students have a CGPA above 9?",
+  "ground_truth": [
+   "sqlite.read_query"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_053",
+  "text": "What tables exist in the student database?",
+  "ground_truth": [
+   "sqlite.list_tables"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_054",
+  "text": "What columns does the marks table have?",
+  "ground_truth": [
+   "sqlite.describe_table"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_055",
+  "text": "Bump Chirag's CGPA to 8.0 in the students table",
+  "ground_truth": [
+   "sqlite.write_query"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_056",
+  "text": "Record in the analysis memo that section A outperforms section B in the DBMS CIEs",
+  "ground_truth": [
+   "sqlite.append_insight"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_057",
+  "text": "Write an email to the HOD but don't send it yet, it's about extending the synopsis deadline",
+  "ground_truth": [
+   "gmail.send_email_draft"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_058",
+  "text": "Email aditya@rvce.edu.in that the index build is done",
+  "ground_truth": [
+   "gmail.send_email"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_059",
+  "text": "Did the placement cell mail me anything about the internship drive?",
+  "ground_truth": [
+   "gmail.search_emails"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_060",
+  "text": "Show me the full text of message m_002",
+  "ground_truth": [
+   "gmail.read_email"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_061",
+  "text": "Respond to m_001 saying the synopsis will be submitted on Thursday",
+  "ground_truth": [
+   "gmail.reply_to_email"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_062",
+  "text": "Trash the mail m_003",
+  "ground_truth": [
+   "gmail.delete_email"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_063",
+  "text": "Find flights from Bengaluru to Delhi on October 10",
+  "ground_truth": [
+   "travel.search_flights"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_064",
+  "text": "Is flight 6E204 running late today?",
+  "ground_truth": [
+   "travel.get_flight_status"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_065",
+  "text": "How do I get from Majestic to RVCE by bus?",
+  "ground_truth": [
+   "maps.get_directions"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_066",
+  "text": "Translate 'where is the library' into Kannada",
+  "ground_truth": [
+   "lang.translate_text"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_067",
+  "text": "What's Infosys trading at right now?",
+  "ground_truth": [
+   "stocks.get_stock_quote"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_068",
+  "text": "Post in the #el-project Slack channel that the demo is ready",
+  "ground_truth": [
+   "slack.post_message"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_069",
+  "text": "Check my train booking, PNR 4521789630",
+  "ground_truth": [
+   "travel.get_pnr_status"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_070",
+  "text": "Show me the IPL points table",
+  "ground_truth": [
+   "sports.get_league_standings"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_071",
+  "text": "Find cafes near RVCE",
+  "ground_truth": [
+   "maps.search_nearby_places"
+  ],
+  "type": "single",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_072",
+  "text": "Which days are public holidays in India this year?",
+  "ground_truth": [
+   "tools.get_public_holidays"
+  ],
+  "type": "single",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_073",
+  "text": "Find my DBMS notes and add a task to revise them tonight",
+  "ground_truth": [
+   "notes.search_notes",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_074",
+  "text": "Check my Tuesday classes and create a task for the lab record",
+  "ground_truth": [
+   "timetable.get_classes_for_day",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_classes_for_day": {
+    "day": "tuesday"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_075",
+  "text": "What's the weather in Mysuru tomorrow, and convert 200 USD to INR for the trip",
+  "ground_truth": [
+   "utility.get_weather_forecast",
+   "utility.convert_currency"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_weather_forecast": {
+    "city": "mysuru"
+   },
+   "utility.convert_currency": {
+    "amount": 200,
+    "from_currency": "USD",
+    "to_currency": "INR"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_076",
+  "text": "Look up when the CN exam is and put a revision task two days before it",
+  "ground_truth": [
+   "timetable.get_exam_schedule",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_077",
+  "text": "Read semester5/cn/assignment2.txt and save its questions as a new CN note",
+  "ground_truth": [
+   "filesystem.read_file",
+   "notes.create_note"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.create_note": {
+    "subject": "CN"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_078",
+  "text": "Email Aditya (aditya@rvce.edu.in) my list of pending tasks",
+  "ground_truth": [
+   "tasks.list_tasks",
+   "gmail.send_email"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_079",
+  "text": "Find a free period on Friday and schedule a study group meeting then",
+  "ground_truth": [
+   "timetable.find_free_slots",
+   "timetable.schedule_calendar_event"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.find_free_slots": {
+    "day": "friday"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_080",
+  "text": "When are Prof. Kavya Shetty's office hours? Block that time in my calendar to meet her",
+  "ground_truth": [
+   "timetable.get_faculty_office_hours",
+   "timetable.schedule_calendar_event"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_faculty_office_hours": {
+    "faculty_name": "shetty"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_081",
+  "text": "Query the database for the top scorers in CS351 and draft an email to Dr. Rao with the list, don't send it",
+  "ground_truth": [
+   "sqlite.read_query",
+   "gmail.send_email_draft"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_082",
+  "text": "Open an issue on akshay-avinash/tool-retrieval about slow reranking and add a to-do to fix it by Friday",
+  "ground_truth": [
+   "github.create_issue",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_083",
+  "text": "Check what's due this week and set a reminder for the most urgent one",
+  "ground_truth": [
+   "tasks.get_tasks_due",
+   "tasks.set_reminder"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_084",
+  "text": "Search my notes for SVM and email a summary to aditya@rvce.edu.in",
+  "ground_truth": [
+   "notes.search_notes",
+   "gmail.send_email"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_085",
+  "text": "Download https://rvce.edu.in and save the page text into a file called rvce.txt",
+  "ground_truth": [
+   "fetch.fetch",
+   "filesystem.write_file"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_086",
+  "text": "Mark t_004 as done and email Dr. Chethana (chethana@rvce.edu.in) that the weekly report is in",
+  "ground_truth": [
+   "tasks.complete_task",
+   "gmail.send_email"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "tasks.complete_task": {
+    "task_id": "t_004"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_087",
+  "text": "What's the air quality in Delhi and what's the weather there right now?",
+  "ground_truth": [
+   "utility.get_air_quality",
+   "utility.get_current_weather"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "utility.get_air_quality": {
+    "city": "delhi"
+   },
+   "utility.get_current_weather": {
+    "city": "delhi"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_088",
+  "text": "List the tables in the database, then show me the structure of the students table",
+  "ground_truth": [
+   "sqlite.list_tables",
+   "sqlite.describe_table"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_089",
+  "text": "Get README.md from akshay-avinash/tool-retrieval on GitHub and write it locally to projects/tool-retrieval/README_remote.md",
+  "ground_truth": [
+   "github.get_file_contents",
+   "filesystem.write_file"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_090",
+  "text": "Find the email about the synopsis deadline and add a task for it",
+  "ground_truth": [
+   "gmail.search_emails",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_091",
+  "text": "Show my Monday timetable for section A and the weather forecast for Bengaluru",
+  "ground_truth": [
+   "timetable.get_classes_for_day",
+   "utility.get_weather_forecast"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "timetable.get_classes_for_day": {
+    "day": "monday",
+    "section": "A"
+   },
+   "utility.get_weather_forecast": {
+    "city": "bengaluru"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_092",
+  "text": "Convert 1500 INR to USD and also tell me the dollar-to-euro rate",
+  "ground_truth": [
+   "utility.convert_currency",
+   "utility.get_exchange_rate"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.convert_currency": {
+    "amount": 1500,
+    "from_currency": "INR",
+    "to_currency": "USD"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_093",
+  "text": "Look for my lab record file, read it, and turn it into a DBMS note",
+  "ground_truth": [
+   "filesystem.search_files",
+   "filesystem.read_file",
+   "notes.create_note"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_094",
+  "text": "Look up the DBMS course details and list my DBMS notes",
+  "ground_truth": [
+   "timetable.get_course_info",
+   "notes.list_notes"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_095",
+  "text": "Check the exam dates, put a study session in my calendar the day before the OS exam, and add a task to review scheduling algorithms",
+  "ground_truth": [
+   "timetable.get_exam_schedule",
+   "timetable.schedule_calendar_event",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_096",
+  "text": "Find flights from Bengaluru to Mumbai for Oct 20 and check Mumbai's forecast",
+  "ground_truth": [
+   "travel.search_flights",
+   "utility.get_weather_forecast"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "utility.get_weather_forecast": {
+    "city": "mumbai"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_097",
+  "text": "Tell the #el-project Slack channel the index is built and email the same update to aditya@rvce.edu.in",
+  "ground_truth": [
+   "slack.post_message",
+   "gmail.send_email"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_098",
+  "text": "Read my note n_007 and open a GitHub issue on akshay-avinash/tool-retrieval with its ideas",
+  "ground_truth": [
+   "notes.read_note",
+   "github.create_issue"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "notes.read_note": {
+    "note_id": "n_007"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_099",
+  "text": "Create a folder semester5/toc and save a file there listing today's TOC topics",
+  "ground_truth": [
+   "filesystem.create_directory",
+   "filesystem.write_file"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_100",
+  "text": "Look at what's on my calendar on October 1 and remind me about t_004 that morning",
+  "ground_truth": [
+   "timetable.list_calendar_events",
+   "tasks.set_reminder"
+  ],
+  "type": "multi",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {
+   "tasks.set_reminder": {
+    "task_id": "t_004"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_101",
+  "text": "Find cafes near RVCE and put a project team meetup there in my calendar for Saturday",
+  "ground_truth": [
+   "maps.search_nearby_places",
+   "timetable.schedule_calendar_event"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_102",
+  "text": "Check when the sun comes up in Bengaluru tomorrow and add a task to go for a morning run",
+  "ground_truth": [
+   "utility.get_sunrise_sunset",
+   "tasks.create_task"
+  ],
+  "type": "multi",
+  "split": "test",
+  "verified": false,
+  "expected_args": {
+   "utility.get_sunrise_sunset": {
+    "city": "bengaluru"
+   }
+  },
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_103",
+  "text": "Show me what's due this week",
+  "ground_truth": [
+   "tasks.get_tasks_due",
+   "tasks.list_tasks",
+   "timetable.get_exam_schedule",
+   "lms.list_assignments"
+  ],
+  "type": "ambiguous",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_104",
+  "text": "What do I have coming up?",
+  "ground_truth": [
+   "timetable.list_calendar_events",
+   "tasks.get_tasks_due",
+   "timetable.get_exam_schedule",
+   "gcal.list_events"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_105",
+  "text": "Set up a meeting with my project mentor next week",
+  "ground_truth": [
+   "timetable.schedule_calendar_event",
+   "gcal.create_event",
+   "zoom.create_meeting"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_106",
+  "text": "Add 'finish report' to my list",
+  "ground_truth": [
+   "tasks.create_task",
+   "todoist.add_task"
+  ],
+  "type": "ambiguous",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_107",
+  "text": "Find the document about normalization",
+  "ground_truth": [
+   "notes.search_notes",
+   "filesystem.search_files",
+   "gdrive.search_files"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_108",
+  "text": "Let Aditya know I'll be late",
+  "ground_truth": [
+   "gmail.send_email",
+   "sms.send_sms",
+   "sms.send_whatsapp_message",
+   "slack.post_message"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_109",
+  "text": "How's the weather looking?",
+  "ground_truth": [
+   "utility.get_current_weather",
+   "utility.get_weather_forecast",
+   "owm.get_current_conditions"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_110",
+  "text": "I need to write down an idea about query expansion somewhere",
+  "ground_truth": [
+   "notes.create_note",
+   "notion.create_page",
+   "filesystem.write_file"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_111",
+  "text": "Is it going to be hot in Delhi this weekend?",
+  "ground_truth": [
+   "utility.get_weather_forecast",
+   "owm.get_daily_forecast"
+  ],
+  "type": "ambiguous",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_112",
+  "text": "Track the bug where search returns duplicate results",
+  "ground_truth": [
+   "github.create_issue",
+   "jira.create_issue"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_113",
+  "text": "What's my schedule tomorrow?",
+  "ground_truth": [
+   "timetable.get_classes_for_day",
+   "timetable.list_calendar_events",
+   "gcal.list_events"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_114",
+  "text": "How much is 10,000 yen worth?",
+  "ground_truth": [
+   "utility.convert_currency",
+   "utility.get_exchange_rate"
+  ],
+  "type": "ambiguous",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_115",
+  "text": "Look up the marks data",
+  "ground_truth": [
+   "sqlite.read_query",
+   "lms.get_grades"
+  ],
+  "type": "ambiguous",
+  "split": "dev",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_116",
+  "text": "Search for anything about BM25",
+  "ground_truth": [
+   "notes.search_notes",
+   "wiki.search_wikipedia",
+   "scholar.search_arxiv_papers"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_117",
+  "text": "Get me the contents of the project README",
+  "ground_truth": [
+   "filesystem.read_file",
+   "github.get_file_contents"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_118",
+  "text": "Check my messages from the HOD",
+  "ground_truth": [
+   "gmail.search_emails",
+   "gmail.read_email",
+   "slack.search_messages"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_119",
+  "text": "Remind me about the hackathon",
+  "ground_truth": [
+   "tasks.set_reminder",
+   "tasks.create_task",
+   "todoist.add_task"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ },
+ {
+  "query_id": "q_120",
+  "text": "Share my project files with Aditya",
+  "ground_truth": [
+   "gdrive.share_file",
+   "gmail.send_email"
+  ],
+  "type": "ambiguous",
+  "split": "test",
+  "verified": false,
+  "expected_args": {},
+  "source": "llm_generated"
+ }
+]

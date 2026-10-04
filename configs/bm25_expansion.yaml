@@ -1,0 +1,4 @@
+# +expansion
+base: bm25.yaml
+retrieval:
+  expansion: {enabled: true}

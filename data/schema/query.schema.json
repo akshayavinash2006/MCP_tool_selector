@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Query record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["query_id", "text", "ground_truth", "type", "split", "verified"],
+  "properties": {
+    "query_id": {"type": "string", "pattern": "^q_[0-9]{3}$"},
+    "text": {"type": "string", "minLength": 5},
+    "ground_truth": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "type": {"enum": ["single", "multi", "ambiguous"]},
+    "split": {"enum": ["dev", "test"]},
+    "verified": {"type": "boolean"},
+    "expected_args": {
+      "type": "object",
+      "description": "Per ground-truth tool, argument values the call must contain for task success (custom servers only).",
+      "additionalProperties": {"type": "object"}
+    },
+    "source": {"enum": ["hand_written", "llm_generated"]},
+    "notes": {"type": "string"}
+  }
+}

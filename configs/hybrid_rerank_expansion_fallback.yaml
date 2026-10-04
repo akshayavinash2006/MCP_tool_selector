@@ -1,0 +1,4 @@
+# +fallback (FR-15), threshold tuned on dev.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  fallback: {enabled: true, threshold: auto}

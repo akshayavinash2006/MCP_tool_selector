@@ -1,0 +1,6 @@
+# BM25 + best dense (bge; switch if tune_dev says e5) fused with RRF (k=60, 50 candidates each).
+base: _defaults.yaml
+retrieval:
+  rankers: [bm25, dense]
+  dense:
+    models: [bge]

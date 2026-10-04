@@ -1,0 +1,4 @@
+# +expansion
+base: hybrid_rrf.yaml
+retrieval:
+  expansion: {enabled: true}

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-retrieval"
+version = "0.1.0"
+description = "Scalable tool retrieval for LLM agents: hybrid retrieval over 500 MCP tools behind a Registry MCP server."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.12,<2",  # FastMCP API; mcp 2.x renamed it to MCPServer
+    "rank_bm25>=0.2.2",
+    "faiss-cpu>=1.8",
+    "sentence-transformers>=3.0",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pyyaml",
+    "jsonschema>=4",
+    "httpx",
+    "matplotlib",
+    "seaborn",
+    "fastapi>=0.110",
+    "uvicorn[standard]",
+    "mlflow",
+    "tiktoken",
+    "tabulate",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.45", "torch", "accelerate"]
+wandb = ["wandb"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "servers*", "registry*", "retrieval*", "agents*", "eval*", "scripts*", "api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs model downloads or subprocess MCP servers"]

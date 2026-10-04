@@ -1,0 +1,9 @@
+{
+  "messages": [
+    {"id": "m_001", "from": "hod.cse@rvce.edu.in", "to": ["akshay@rvce.edu.in"], "subject": "EL project synopsis deadline", "body": "Submit the EL synopsis by Friday.", "labels": ["INBOX", "IMPORTANT"], "date": "2026-09-26"},
+    {"id": "m_002", "from": "aditya@rvce.edu.in", "to": ["akshay@rvce.edu.in"], "subject": "Query set split", "body": "I stratified the queries 30/70. Can you check?", "labels": ["INBOX"], "date": "2026-09-28"},
+    {"id": "m_003", "from": "placements@rvce.edu.in", "to": ["akshay@rvce.edu.in"], "subject": "Internship drive: registration open", "body": "Register on the portal before Oct 3.", "labels": ["INBOX", "CATEGORY_UPDATES"], "date": "2026-09-27"}
+  ],
+  "drafts": [],
+  "sent": []
+}

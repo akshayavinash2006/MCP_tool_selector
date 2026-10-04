@@ -1,0 +1,1 @@
+Entities: Student, Course, Enrollment. Weak entity: Dependent.

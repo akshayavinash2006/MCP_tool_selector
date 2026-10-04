@@ -1,0 +1,4 @@
+# +decompose
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  decompose: {enabled: true}

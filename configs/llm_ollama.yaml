@@ -1,0 +1,4 @@
+# Ollama: `ollama pull qwen2.5:7b` first.
+base: _defaults.yaml
+llm: {provider: ollama, model: 'qwen2.5:7b'}
+tokens: {tokenizer: Qwen/Qwen2.5-7B-Instruct}

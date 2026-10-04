@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+indexes/
+results/runs/
+results/cache/
+results/mlflow.db
+mlruns/
+wandb/
+data/sandbox/
+.env
+web/node_modules/
+web/dist/

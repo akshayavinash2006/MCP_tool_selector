@@ -1,0 +1,7 @@
+stage: retrieval
+configs:
+- hybrid_rerank_expansion
+- ablation_no_bm25
+- ablation_no_dense
+- ablation_no_rerank
+- ablation_no_expansion

@@ -1,0 +1,224 @@
+[
+ {
+  "tool_a": "gmail.send_email_draft",
+  "tool_b": "gmail.send_email",
+  "kind": "real",
+  "why": "draft vs send"
+ },
+ {
+  "tool_a": "utility.convert_currency",
+  "tool_b": "utility.get_exchange_rate",
+  "kind": "real",
+  "why": "convert an amount vs quote a rate"
+ },
+ {
+  "tool_a": "utility.get_current_weather",
+  "tool_b": "utility.get_weather_forecast",
+  "kind": "real",
+  "why": "now vs future"
+ },
+ {
+  "tool_a": "filesystem.read_file",
+  "tool_b": "filesystem.read_multiple_files",
+  "kind": "real",
+  "why": "one vs many"
+ },
+ {
+  "tool_a": "sqlite.read_query",
+  "tool_b": "sqlite.write_query",
+  "kind": "real",
+  "why": "select vs modify"
+ },
+ {
+  "tool_a": "tasks.list_tasks",
+  "tool_b": "tasks.get_tasks_due",
+  "kind": "real",
+  "why": "all vs due soon"
+ },
+ {
+  "tool_a": "timetable.schedule_calendar_event",
+  "tool_b": "gcal.create_event",
+  "kind": "real",
+  "why": "personal calendar vs Google Calendar"
+ },
+ {
+  "tool_a": "tasks.create_task",
+  "tool_b": "todoist.add_task",
+  "kind": "real",
+  "why": "local tracker vs Todoist"
+ },
+ {
+  "tool_a": "utility.get_weather_forecast",
+  "tool_b": "owm.get_daily_forecast",
+  "kind": "real",
+  "why": "same capability, different provider"
+ },
+ {
+  "tool_a": "filesystem.search_files",
+  "tool_b": "gdrive.search_files",
+  "kind": "real",
+  "why": "same name, local vs Drive"
+ },
+ {
+  "tool_a": "github.create_issue",
+  "tool_b": "jira.create_issue",
+  "kind": "real",
+  "why": "same name, GitHub vs Jira"
+ },
+ {
+  "tool_a": "notes.search_notes",
+  "tool_b": "notion.search_pages",
+  "kind": "real",
+  "why": "study notes vs Notion"
+ },
+ {
+  "tool_a": "gmail.send_email",
+  "tool_b": "slack.post_message",
+  "kind": "real",
+  "why": "email vs chat"
+ },
+ {
+  "tool_a": "gmail.send_email",
+  "tool_b": "mailsched.schedule_email_send",
+  "kind": "synthetic",
+  "why": "sends later instead of now"
+ },
+ {
+  "tool_a": "tasks.create_task",
+  "tool_b": "planner.create_task_template",
+  "kind": "synthetic",
+  "why": "template, not a task"
+ },
+ {
+  "tool_a": "tasks.set_reminder",
+  "tool_b": "clock.set_alarm",
+  "kind": "synthetic",
+  "why": "device alarm, not a task reminder"
+ },
+ {
+  "tool_a": "notes.search_notes",
+  "tool_b": "notesarchive.search_archived_notes",
+  "kind": "synthetic",
+  "why": "archived notes only"
+ },
+ {
+  "tool_a": "timetable.get_classes_for_day",
+  "tool_b": "campus.get_classes_for_week",
+  "kind": "synthetic",
+  "why": "whole week vs one day"
+ },
+ {
+  "tool_a": "timetable.get_exam_schedule",
+  "tool_b": "campus.get_exam_results",
+  "kind": "synthetic",
+  "why": "results vs schedule"
+ },
+ {
+  "tool_a": "timetable.get_faculty_office_hours",
+  "tool_b": "campus.get_faculty_contact",
+  "kind": "synthetic",
+  "why": "contact details vs office hours"
+ },
+ {
+  "tool_a": "notes.create_note",
+  "tool_b": "widgets.create_sticky_note",
+  "kind": "synthetic",
+  "why": "desktop sticky note vs study note"
+ },
+ {
+  "tool_a": "notes.read_note",
+  "tool_b": "noteshistory.read_note_versions",
+  "kind": "synthetic",
+  "why": "history vs current content"
+ },
+ {
+  "tool_a": "tasks.complete_task",
+  "tool_b": "planner.reopen_task",
+  "kind": "synthetic",
+  "why": "opposite state change"
+ },
+ {
+  "tool_a": "tasks.delete_task",
+  "tool_b": "planner.archive_task",
+  "kind": "synthetic",
+  "why": "archive vs delete"
+ },
+ {
+  "tool_a": "utility.get_air_quality",
+  "tool_b": "envdata.get_pollen_count",
+  "kind": "synthetic",
+  "why": "pollen vs pollution"
+ },
+ {
+  "tool_a": "github.create_pull_request",
+  "tool_b": "gitlab.create_merge_request",
+  "kind": "synthetic",
+  "why": "GitLab vs GitHub"
+ },
+ {
+  "tool_a": "fetch.fetch",
+  "tool_b": "feeds.fetch_rss_feed",
+  "kind": "synthetic",
+  "why": "feed parser vs page fetch"
+ },
+ {
+  "tool_a": "gmail.search_emails",
+  "tool_b": "mailtools.search_email_attachments",
+  "kind": "synthetic",
+  "why": "attachments only"
+ },
+ {
+  "tool_a": "timetable.find_free_slots",
+  "tool_b": "campus.find_free_classrooms",
+  "kind": "synthetic",
+  "why": "rooms vs free periods"
+ },
+ {
+  "tool_a": "utility.get_sunrise_sunset",
+  "tool_b": "astro.get_moon_phase",
+  "kind": "synthetic",
+  "why": "moon vs sun"
+ },
+ {
+  "tool_a": "filesystem.edit_file",
+  "tool_b": "docsreview.suggest_edits",
+  "kind": "synthetic",
+  "why": "suggest vs apply"
+ },
+ {
+  "tool_a": "sqlite.describe_table",
+  "tool_b": "bigquery.describe_dataset",
+  "kind": "synthetic",
+  "why": "BigQuery dataset vs SQLite table"
+ },
+ {
+  "tool_a": "timetable.list_calendar_events",
+  "tool_b": "campus.list_campus_events",
+  "kind": "synthetic",
+  "why": "campus events vs personal calendar"
+ },
+ {
+  "tool_a": "notes.append_to_note",
+  "tool_b": "notesshare.share_note",
+  "kind": "synthetic",
+  "why": "share vs edit"
+ },
+ {
+  "tool_a": "utility.get_exchange_rate",
+  "tool_b": "fxhistory.get_historical_exchange_rate",
+  "kind": "synthetic",
+  "why": "historical vs current rate"
+ },
+ {
+  "tool_a": "gmail.send_email",
+  "tool_b": "mailsched.send_bulk_email",
+  "kind": "synthetic",
+  "why": "bulk list vs individual email"
+ },
+ {
+  "tool_a": "utility.get_weather_forecast",
+  "tool_b": "radar.get_rain_radar",
+  "kind": "synthetic",
+  "why": "radar image vs forecast"
+ }
+]

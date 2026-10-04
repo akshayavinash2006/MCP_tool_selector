@@ -1,0 +1,35 @@
+  16/500 (0s)  e.g. tasks.list_tasks: 'Show me tasks due tomorrow about assignments.'
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  47%|####7     | 205/434 [00:00<00:00, 2038.27it/s]Loading weights: 100%|##########| 434/434 [00:00<00:00, 3505.55it/s]
+  32/500 (45s)  e.g. filesystem.create_directory: 'Make sure my project folder exists'
+  48/500 (51s)  e.g. github.create_or_update_file: 'Update file in student-repo with new project plan'
+  64/500 (69s)  e.g. gmail.reply_to_email: 'Respond to email with ID 123456789'
+  80/500 (83s)  e.g. gcal.get_event: "What's the full info on event ID 23456789?"
+  96/500 (97s)  e.g. todoist.add_task: 'I need to add a task about final papers due next week in my studies project.'
+  112/500 (110s)  e.g. spotify.create_playlist: 'Make a private playlist called "Summer Vibes'
+  128/500 (118s)  e.g. maps.get_distance_matrix: 'From campus to downtown job interview venue'
+  144/500 (125s)  e.g. lang.detect_language: 'Which language is this paragraph in?'
+  160/500 (130s)  e.g. health.log_meal: 'Tracking lunch intake today with 350 calories.'
+  176/500 (136s)  e.g. jira.log_work: 'Tracking time on issue KEY-12345'
+  192/500 (142s)  e.g. tools.shorten_url: 'Shorten this URL please: https://example.edu/longurl2023'
+  208/500 (148s)  e.g. sms.add_contact: 'Add John Doe, 555-1234, johndoe@example.com'
+  224/500 (154s)  e.g. home.lock_door: 'Can you lock my front door using the app?'
+  240/500 (160s)  e.g. lms.get_grades: 'Find my grades for CS101 course'
+  256/500 (164s)  e.g. mailtools.search_email_attachments: 'Find all documents attached named "final-report.docx'
+  272/500 (169s)  e.g. access.revoke_access_badge: 'Could you please revoke my access badge ID 45678?'
+  288/500 (174s)  e.g. assets.update_it_asset: "Please update my computer's details in the IT system."
+  304/500 (183s)  e.g. billing.delete_subscription: 'Delete my computer science subscription please.'
+  320/500 (220s)  e.g. clinic.get_appointment: "Find my next week's dermatology appointment info."
+  336/500 (239s)  e.g. cms.update_blog_post: 'Update my blog post about climate change with new details.'
+  352/500 (247s)  e.g. crm.get_lead: 'Find my application lead info'
+  368/500 (257s)  e.g. fleet.create_vehicle: 'Add car record with reg 123ABC and driver John Doe as active.'
+  384/500 (265s)  e.g. hostel.archive_room_allocation: 'Please archive room allocation ID 123456.'
+  400/500 (271s)  e.g. hr.get_leave_request: 'Sure, here are four different requests:'
+  416/500 (282s)  e.g. inventory.delete_stock_item: 'Remove item with ID 12345 from inventory'
+  432/500 (288s)  e.g. legal.list_contracts: 'List contracts with Microsoft up to 10 per page.'
+  448/500 (293s)  e.g. marketing.list_campaigns: 'Show me my recent ad campaigns, please.'
+  464/500 (298s)  e.g. moodle.search_quizzes: 'When studying for my history exam, could you find quizzes about ancient civilizations?'
+  480/500 (304s)  e.g. property.delete_listing: 'Remove my apartment listing'
+  496/500 (314s)  e.g. venues.export_venue_bookings: 'Export venue bookings to PDF'
+  500/500 (320s)  e.g. venues.update_venue_booking: 'Please update my booking for room 302 on March 15th for 20 people.'
+expanded 500 tools in 320s -> C:\Users\Akshay Avinash\Documents\PROJECTS\MCP_tool\data\tools.json

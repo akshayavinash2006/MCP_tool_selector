@@ -1,0 +1,5 @@
+# Dev-tuned (scripts/tune_dev.py -> results/tuning.json): RRF k=10, rerank depth 10.
+base: hybrid_rerank_expansion.yaml
+retrieval:
+  fusion: {k: 10}
+  rerank: {top_n: 10}

@@ -1,0 +1,4 @@
+# BM25 -> top-k.
+base: _defaults.yaml
+retrieval:
+  rankers: [bm25]

@@ -1,0 +1,241 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+dense Recall@5 on dev: {'bge': 0.8055555555555556, 'e5': 0.7361111111111112} -> best bge
+fused top-5 differs from both BM25 and dense top-5 on 34/36 dev queries
+RRF grid: {
+ "k=10,candidates=20": 0.7916666666666666,
+ "k=10,candidates=50": 0.8194444444444444,
+ "k=10,candidates=100": 0.8194444444444444,
+ "k=30,candidates=20": 0.7777777777777778,
+ "k=30,candidates=50": 0.75,
+ "k=30,candidates=100": 0.75,
+ "k=60,candidates=20": 0.7777777777777778,
+ "k=60,candidates=50": 0.75,
+ "k=60,candidates=100": 0.75,
+ "k=100,candidates=20": 0.7777777777777778,
+ "k=100,candidates=50": 0.75,
+ "k=100,candidates=100": 0.75
+}
+rerank depth: {10: 0.75, 20: 0.6527777777777778, 30: 0.6805555555555556, 50: 0.6527777777777778}
+fallback threshold: 0.003604904282838106
+-> C:\Users\Akshay Avinash\Documents\PROJECTS\MCP_tool\results\tuning.json
+
+### tokens: hybrid_rerank_expansion
+2026/09/29 22:52:46 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/09/29 22:52:46 INFO mlflow.store.db.utils: Updating database tables
+2026/09/29 22:52:49 INFO mlflow.tracking.fluent: Experiment with name 'tool-retrieval' does not exist. Creating a new experiment.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+== tokens (Qwen/Qwen2.5-3B-Instruct)
+ tool_count  baseline_tool_tokens  baseline_prompt_tokens  retrieval_tool_tokens  retrieval_prompt_tokens  reduction_pct  retrieval_ctx_vs_smallest_pct
+         10            905.404762              986.404762             575.083333               720.083333      26.999203                       0.000000
+         50           4630.964286             4711.964286             584.333333               729.333333      84.521671                       1.608463
+        100           9218.428571             9299.428571             584.678571               729.678571      92.153512                       1.668495
+        200          18263.047619            18344.047619             584.476190               729.476190      96.023363                       1.633304
+        500          46490.000000            46571.000000             580.976190               725.976190      98.441141                       1.024696
+
+### latency: hybrid_rerank
+  hybrid_rrf     cpu   p50=  52.4 ms  p95=  64.5 ms  budget 100 ms  OK
+  hybrid_rrf     cuda  p50=  15.8 ms  p95=  20.5 ms  budget 100 ms  OK
+  hybrid_rerank  cpu   p50=1064.4 ms  p95=1451.8 ms  budget 500 ms  OVER
+  hybrid_rerank  cuda  p50=  66.0 ms  p95=  82.8 ms  budget 500 ms  OK
+
+### rerank_sweep: hybrid_rrf_expansion
+
+== rerank sweep on hybrid_rrf_expansion at 500 tools
+  top_n= 0: Recall@5=0.756  p50=1.5 ms
+  top_n=10: Recall@5=0.841  p50=24.8 ms
+  top_n=20: Recall@5=0.817  p50=26.4 ms
+  top_n=30: Recall@5=0.752  p50=25.5 ms
+  top_n=50: Recall@5=0.740  p50=41.5 ms
+
+### retrieval: bm25
+
+== bm25 (retrieval, 420 rows, 1s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.579365     0.722222 0.716270   0.708462            0.857143         0.20955
+         50     0.480159     0.698413 0.638889   0.645197            0.761905         0.18180
+        100     0.420635     0.660714 0.591204   0.589232            0.666667         0.24800
+        200     0.331349     0.601190 0.523474   0.510508            0.571429         0.35740
+        500     0.224206     0.490079 0.411267   0.392926            0.190476         0.66265
+
+### retrieval: dense_bge
+
+== dense_bge (retrieval, 420 rows, 1s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.753968     0.984127 0.926488   0.936925            0.952381          0.0316
+         50     0.670635     0.906746 0.841298   0.841421            0.761905          0.0656
+        100     0.617063     0.819444 0.786503   0.766960            0.666667          0.0782
+        200     0.503968     0.753968 0.679989   0.675639            0.619048          0.0970
+        500     0.408730     0.688492 0.584340   0.585757            0.380952          0.1473
+
+### retrieval: dense_e5
+
+== dense_e5 (retrieval, 420 rows, 7s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.736111     0.970238 0.912150   0.916803            0.952381        14.44310
+         50     0.628968     0.894841 0.810280   0.813734            0.809524         0.06715
+        100     0.545635     0.805556 0.732417   0.721315            0.571429         0.07525
+        200     0.432540     0.751984 0.628175   0.629762            0.476190         0.10705
+        500     0.343254     0.597222 0.521003   0.495391            0.142857         0.15930
+
+### retrieval: hybrid_rrf
+
+== hybrid_rrf (retrieval, 420 rows, 1s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.748016     0.984127 0.924504   0.934678            0.952381         0.19555
+         50     0.617063     0.924603 0.807587   0.830537            0.952381         0.30140
+        100     0.545635     0.841270 0.745980   0.747785            0.857143         0.41530
+        200     0.450397     0.748016 0.662812   0.649330            0.571429         0.49825
+        500     0.355159     0.668651 0.553009   0.542994            0.285714         0.76810
+
+### retrieval: hybrid_rrf_all
+
+== hybrid_rrf_all (retrieval, 420 rows, 2s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.759921     0.972222 0.926587   0.932305            0.952381         0.22445
+         50     0.658730     0.912698 0.830967   0.840779            0.952381         0.35585
+        100     0.587302     0.847222 0.774055   0.773494            0.904762         0.48620
+        200     0.509921     0.759921 0.694889   0.678359            0.571429         0.67655
+        500     0.384921     0.650794 0.573389   0.554612            0.428571         1.12155
+
+### retrieval: hybrid_rerank
+
+== hybrid_rerank (retrieval, 420 rows, 16s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.728175     0.964286 0.910048   0.915884            1.000000        23.20255
+         50     0.662698     0.924603 0.837831   0.849235            0.952381        47.21735
+        100     0.561508     0.865079 0.768301   0.773685            0.857143        31.35995
+        200     0.513889     0.841270 0.725529   0.727150            0.666667        33.79375
+        500     0.376984     0.722222 0.595271   0.594862            0.523810        35.73605
+
+### retrieval: bm25_expansion
+
+== bm25_expansion (retrieval, 420 rows, 2s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.746032     0.928571 0.898810   0.904072            1.000000         0.14375
+         50     0.587302     0.924603 0.806548   0.827952            0.857143         0.20960
+        100     0.539683     0.871032 0.744577   0.758865            0.809524         0.24695
+        200     0.432540     0.783730 0.648158   0.653281            0.619048         0.38020
+        500     0.323413     0.658730 0.528071   0.521648            0.285714         0.61505
+
+### retrieval: dense_bge_expansion
+
+== dense_bge_expansion (retrieval, 420 rows, 1s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.799603     0.988095 0.958333   0.961763            1.000000         0.05080
+         50     0.716270     0.952381 0.896329   0.900001            0.904762         0.15245
+        100     0.650794     0.936508 0.844643   0.848521            0.761905         0.19995
+        200     0.480159     0.831349 0.694742   0.702095            0.428571         0.56980
+        500     0.349206     0.710317 0.550940   0.556670            0.190476         0.67400
+
+### retrieval: dense_e5_expansion
+
+== dense_e5_expansion (retrieval, 420 rows, 1s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.783730     0.982143 0.940873   0.943145            0.952381         0.05265
+         50     0.742063     0.952381 0.900099   0.899021            0.904762         0.15115
+        100     0.634921     0.892857 0.824169   0.818391            0.809524         0.21615
+        200     0.468254     0.769841 0.678189   0.663720            0.238095         0.44310
+        500     0.309524     0.652778 0.505447   0.508738            0.142857         0.65870
+
+### retrieval: hybrid_rrf_expansion
+
+== hybrid_rrf_expansion (retrieval, 420 rows, 3s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.799603     1.000000 0.964286   0.970608            1.000000         0.20210
+         50     0.700397     0.988095 0.903175   0.917513            1.000000         0.40380
+        100     0.656746     0.940476 0.870370   0.867401            0.904762         0.53540
+        200     0.521825     0.888889 0.753982   0.760644            0.761905         1.08455
+        500     0.378968     0.755952 0.626488   0.614282            0.285714         1.52660
+
+### retrieval: hybrid_rerank_expansion
+
+== hybrid_rerank_expansion (retrieval, 420 rows, 18s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.728175     0.964286 0.910048   0.915884            1.000000        22.10315
+         50     0.662698     0.912698 0.836919   0.844326            0.952381        45.85395
+        100     0.561508     0.888889 0.774036   0.788185            0.857143        30.57995
+        200     0.501984     0.823413 0.722950   0.717878            0.714286        34.68360
+        500     0.371032     0.751984 0.613983   0.606777            0.476190        38.88305
+
+### retrieval: hybrid_rrf_decompose
+
+== hybrid_rrf_decompose (retrieval, 420 rows, 2s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.742063     0.984127 0.918552   0.929117            0.952381         0.18365
+         50     0.611111     0.888889 0.797383   0.801963            0.714286         0.28050
+        100     0.509921     0.785714 0.690821   0.687579            0.476190         0.37850
+        200     0.398810     0.684524 0.581311   0.575127            0.285714         0.55010
+        500     0.309524     0.609127 0.481680   0.486945            0.190476         0.95285
+
+### retrieval: hybrid_rerank_decompose
+
+== hybrid_rerank_decompose (retrieval, 420 rows, 26s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.720238     0.976190 0.898824   0.910762            1.000000        24.39405
+         50     0.640873     0.900794 0.810251   0.812405            0.761905        48.92240
+        100     0.529762     0.813492 0.724154   0.714563            0.476190        37.84820
+        200     0.480159     0.767857 0.668882   0.661353            0.238095        38.56620
+        500     0.337302     0.632937 0.518287   0.512267            0.142857        43.94445
+
+### retrieval: hybrid_rerank_expansion_decompose
+
+== hybrid_rerank_expansion_decompose (retrieval, 420 rows, 26s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.720238     0.976190 0.898824   0.910762            1.000000        25.96010
+         50     0.640873     0.900794 0.812117   0.818298            0.857143        50.20360
+        100     0.549603     0.849206 0.758163   0.747853            0.476190        34.32735
+        200     0.456349     0.771825 0.660894   0.657451            0.380952        35.41195
+        500     0.319444     0.686508 0.535577   0.535089            0.142857        39.41970
+
+### retrieval: hybrid_rerank_expansion_fallback
+[fallback] tuned threshold for hybrid_rerank_expansion_fallback on dev: 0.0036
+
+== hybrid_rerank_expansion_fallback (retrieval, 420 rows, 23s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.692460     0.964286 0.885629   0.896676            1.000000        25.40955
+         50     0.615079     0.912698 0.803794   0.819077            0.952381        51.78700
+        100     0.561508     0.865079 0.767276   0.772740            0.857143        34.61200
+        200     0.501984     0.811508 0.719010   0.709330            0.714286        41.71365
+        500     0.382937     0.763889 0.631297   0.623662            0.476190        47.59435
+
+### retrieval: ablation_no_bm25
+
+== ablation_no_bm25 (retrieval, 420 rows, 17s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.728175     0.964286 0.910048   0.915884            1.000000        22.22350
+         50     0.662698     0.912698 0.836919   0.844832            0.952381        44.62185
+        100     0.561508     0.888889 0.768698   0.786001            0.857143        33.55520
+        200     0.501984     0.823413 0.711555   0.711519            0.714286        36.89420
+        500     0.382937     0.740079 0.607903   0.604703            0.476190        42.23970
+
+### retrieval: ablation_no_dense
+
+== ablation_no_dense (retrieval, 420 rows, 13s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.775794     0.928571 0.916667   0.916591            1.000000        16.26085
+         50     0.734127     0.924603 0.887613   0.889941            0.952381        21.37850
+        100     0.650794     0.894841 0.834854   0.836161            0.904762        25.77840
+        200     0.573413     0.859127 0.771296   0.767052            0.714286        29.21630
+        500     0.424603     0.769841 0.642163   0.640813            0.523810        37.89165
+
+### retrieval: ablation_no_rerank
+
+== ablation_no_rerank (retrieval, 420 rows, 4s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.799603     1.000000 0.964286   0.970608            1.000000         0.31590
+         50     0.700397     0.988095 0.903175   0.917513            1.000000         0.52700
+        100     0.656746     0.940476 0.870370   0.867401            0.904762         0.56825
+        200     0.521825     0.888889 0.753982   0.760644            0.761905         1.19000
+        500     0.378968     0.755952 0.626488   0.614282            0.285714         3.09650
+
+### retrieval: ablation_no_expansion
+
+== ablation_no_expansion (retrieval, 420 rows, 19s)
+ tool_count  recall_at_1  recall_at_5      mrr  ndcg_at_5  full_coverage_at_5  latency_p50_ms
+         10     0.728175     0.964286 0.910048   0.915884            1.000000        34.66745
+         50     0.662698     0.924603 0.837831   0.849235            0.952381        49.76105
+        100     0.561508     0.865079 0.768301   0.773685            0.857143        30.70230
+        200     0.513889     0.841270 0.725529   0.727150            0.666667        34.59980
+        500     0.376984     0.722222 0.595271   0.594862            0.523810        43.06875
+report -> C:\Users\Akshay Avinash\Documents\PROJECTS\MCP_tool\results\REPORT.md

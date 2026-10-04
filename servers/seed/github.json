@@ -1,0 +1,28 @@
+{
+  "repos": {
+    "akshay-avinash/tool-retrieval": {
+      "description": "Scalable tool retrieval for LLM agents",
+      "default_branch": "main", "branches": ["main"], "stars": 3, "language": "Python",
+      "files": {"README.md": "# tool-retrieval\n", "retrieval/fusion.py": "def rrf(rankings, k=60): ..."},
+      "commits": [
+        {"sha": "a1b2c3d", "message": "Add BM25 baseline", "author": "akshay-avinash", "date": "2026-09-24"},
+        {"sha": "d4e5f6a", "message": "Add dense retriever with FAISS", "author": "aditya-sridhar", "date": "2026-09-26"}
+      ]
+    },
+    "aditya-sridhar/dbms-mini-project": {
+      "description": "Library management system (DBMS mini project)",
+      "default_branch": "main", "branches": ["main", "ui"], "stars": 1, "language": "Java",
+      "files": {"README.md": "# Library management\n"}, "commits": []
+    },
+    "modelcontextprotocol/servers": {
+      "description": "Model Context Protocol reference servers",
+      "default_branch": "main", "branches": ["main"], "stars": 50000, "language": "TypeScript",
+      "files": {"README.md": "# MCP servers\n"}, "commits": []
+    }
+  },
+  "issues": [
+    {"repo": "akshay-avinash/tool-retrieval", "number": 1, "title": "Reranker latency too high on CPU", "body": "bge-reranker takes 600ms for top-30", "state": "open", "labels": ["performance"], "assignees": [], "comments": []},
+    {"repo": "akshay-avinash/tool-retrieval", "number": 2, "title": "Add e5 prefixes", "body": "", "state": "closed", "labels": [], "assignees": ["aditya-sridhar"], "comments": []}
+  ],
+  "pulls": []
+}

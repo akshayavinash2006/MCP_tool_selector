@@ -1,0 +1,4 @@
+# +expansion
+base: dense_bge.yaml
+retrieval:
+  expansion: {enabled: true}
