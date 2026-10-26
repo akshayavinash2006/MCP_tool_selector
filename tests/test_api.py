@@ -18,7 +18,7 @@ def client(sandbox):
 def test_options(client):
     o = client.get("/api/options").json()
     assert "llm_groq" in [c["name"] for c in o["llm_configs"]]
-    assert o["tool_counts"] == [10, 50, 100, 200, 500]
+    assert o["tool_counts"] == [20, 30, 40, 50]
     assert all(p["ground_truth"] for p in o["presets"])
 
 

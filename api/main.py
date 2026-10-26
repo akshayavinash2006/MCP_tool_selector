@@ -23,7 +23,7 @@ class RunBody(BaseModel):
     query: str = Field(min_length=1, max_length=1000)
     retrieval_config: str = service.RETRIEVAL_CONFIGS[0]
     llm_config: str = "llm_groq"
-    tool_count: int = 500
+    tool_count: int = service.DEFAULT_TOOL_COUNT
     k: int = 5
     run_baseline: bool = True
 

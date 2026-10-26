@@ -37,7 +37,8 @@ LLM_CONFIGS = [
     {"name": "_defaults", "label": "HF local (Qwen2.5-3B, slow)"},
     {"name": "llm_mock", "label": "Mock (no LLM, plumbing only)"},
 ]
-TOOL_COUNTS = [10, 50, 100, 200, 500]
+TOOL_COUNTS = [20, 30, 40, 50]
+DEFAULT_TOOL_COUNT = 30
 PRESETS = {
     "Single tool": "What's the weather in Bengaluru tomorrow?",
     "Paraphrase": "Book a slot to meet my professor on Friday at 3pm",
@@ -89,7 +90,7 @@ def options() -> dict[str, Any]:
         "tool_counts": TOOL_COUNTS,
         "k_range": [1, 10],
         "presets": [{"label": k, "query": v, "ground_truth": ground_truth(v)} for k, v in PRESETS.items()],
-        "defaults": {"retrieval_config": RETRIEVAL_CONFIGS[0], "llm_config": "llm_groq", "tool_count": 500, "k": 5, "run_baseline": True},
+        "defaults": {"retrieval_config": RETRIEVAL_CONFIGS[0], "llm_config": "llm_groq", "tool_count": DEFAULT_TOOL_COUNT, "k": 5, "run_baseline": True},
     }
 
 
@@ -99,7 +100,7 @@ class RunRequest:
     query: str
     retrieval_config: str = RETRIEVAL_CONFIGS[0]
     llm_config: str = "llm_groq"
-    tool_count: int = 500
+    tool_count: int = DEFAULT_TOOL_COUNT
     k: int = 5
     run_baseline: bool = True
 
