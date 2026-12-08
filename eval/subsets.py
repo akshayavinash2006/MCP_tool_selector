@@ -1,9 +1,12 @@
-"""Nested scaling subsets (N = 10, 50, 100, 200, 500).
+"""Nested scaling subsets (eval: N = 10, 50, 100, 200, 500; web demo: N = 20-50).
 
 For every query the N-tool set is its ground-truth tools plus the first N - |gt| other
 tools of one fixed, seeded permutation of the corpus. Hence for a given query the sets
 are nested (10 is inside 50 is inside 100 ...), always contain every ground-truth tool,
 and larger settings only add distractors.
+
+The web demo passes ``distractors`` (the query's hard negatives) so that small scopes still
+contain the near-duplicate tools a query can be confused with; eval leaves it empty.
 """
 
 from __future__ import annotations
@@ -18,12 +21,15 @@ def global_order(tool_ids: Sequence[str], seed: int = 1234) -> list[str]:
     return order
 
 
-def subset_for_query(ground_truth: Sequence[str], n: int, order: Sequence[str]) -> list[str]:
+def subset_for_query(ground_truth: Sequence[str], n: int, order: Sequence[str],
+                     distractors: Sequence[str] = ()) -> list[str]:
     gt = list(dict.fromkeys(ground_truth))
     if n >= len(order):
         return list(order)
-    fill = [t for t in order if t not in set(gt)][: max(0, n - len(gt))]
-    return gt + fill
+    known = set(order)
+    head = gt + [t for t in dict.fromkeys(distractors) if t in known and t not in set(gt)][: max(0, n - len(gt))]
+    fill = [t for t in order if t not in set(head)][: max(0, n - len(head))]
+    return head + fill
 
 
 def global_subset(n: int, order: Sequence[str], priority: Sequence[str] = ()) -> list[str]:

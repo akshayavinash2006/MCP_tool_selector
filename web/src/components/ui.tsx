@@ -1,46 +1,70 @@
 import type { ReactNode } from 'react'
 
-export function Card({ title, right, children, className = '' }: { title?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
+export type Accent = 'yellow' | 'pink' | 'blue' | 'green' | 'red' | 'orange' | 'violet' | 'white'
+
+export const accentBg: Record<Accent, string> = {
+  yellow: 'bg-pop-yellow',
+  pink: 'bg-pop-pink',
+  blue: 'bg-pop-blue',
+  green: 'bg-pop-green',
+  red: 'bg-pop-red',
+  orange: 'bg-pop-orange',
+  violet: 'bg-pop-violet',
+  white: 'bg-white',
+}
+
+export function Card({ title, right, children, className = '', accent = 'yellow' }: {
+  title?: ReactNode
+  right?: ReactNode
+  children: ReactNode
+  className?: string
+  accent?: Accent
+}) {
   return (
-    <section className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 ${className}`}>
+    <section className={`border-[3px] border-ink bg-white shadow-brut ${className}`}>
       {(title || right) && (
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="font-semibold">{title}</h2>
+        <div className={`flex items-center justify-between gap-2 border-b-[3px] border-ink px-4 py-2 ${accentBg[accent]}`}>
+          <h2 className="text-sm font-bold tracking-wider uppercase">{title}</h2>
           {right}
         </div>
       )}
-      {children}
+      <div className="p-4">{children}</div>
     </section>
   )
 }
 
-export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+export function Stat({ label, value, hint, accent = 'yellow' }: { label: string; value: ReactNode; hint?: string; accent?: Accent }) {
   return (
-    <div className="rounded-lg bg-slate-100 px-3 py-2 dark:bg-slate-800" title={hint}>
-      <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
-      <div className="text-lg font-semibold tabular-nums">{value}</div>
+    <div className={`border-[3px] border-ink px-3 py-2 shadow-brut-sm ${accentBg[accent]}`} title={hint}>
+      <div className="text-[11px] font-bold tracking-wider uppercase">{label}</div>
+      <div className="font-mono text-xl font-bold tabular-nums">{value}</div>
     </div>
   )
 }
 
 export function Spinner() {
-  return <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700 dark:border-slate-600 dark:border-t-white" />
+  return <span aria-label="loading" className="inline-block h-4 w-4 animate-spin border-[3px] border-ink bg-pop-pink" />
 }
 
 export function Badge({ tone = 'slate', children }: { tone?: 'slate' | 'green' | 'red' | 'amber' | 'blue'; children: ReactNode }) {
   const tones = {
-    slate: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
-    green: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
-    red: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
-    amber: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
-    blue: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
+    slate: 'bg-white',
+    green: 'bg-pop-green',
+    red: 'bg-pop-red',
+    amber: 'bg-pop-orange',
+    blue: 'bg-pop-blue',
   }
-  return <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-xs ${tones[tone]}`}>{children}</span>
+  return (
+    <span className={`inline-flex items-center gap-1 border-2 border-ink px-2 py-0.5 font-mono text-xs font-bold shadow-brut-sm ${tones[tone]}`}>
+      {children}
+    </span>
+  )
 }
 
 export function ErrorBox({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-rose-300 bg-rose-50 px-3 py-2 text-sm text-rose-800 break-words dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+    <div className="border-[3px] border-ink bg-pop-red px-4 py-3 text-sm font-bold break-words shadow-brut">
+      <span className="mr-2 bg-ink px-1.5 py-0.5 text-xs text-white uppercase">Error</span>
       {children}
     </div>
   )

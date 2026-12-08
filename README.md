@@ -75,6 +75,14 @@ python -m api                                    # http://127.0.0.1:8000
 For frontend development, run `python -m api` and `cd web && npm run dev` (http://localhost:5173,
 proxies `/api` to :8000). Demo runs use a separate sandbox (`results/demo_sandbox`) and run one at a time.
 
+The Compare page offers **20, 30, 40 or 50 tools** (default 30), not the 10-500 range the evaluation
+harness sweeps, so a demo run stays within the Groq free-tier limits above. As a result the demo does not
+show the baseline overflowing; for that, see the N = 200 / 500 rows in `results/REPORT.md`. For a labeled
+query the demo scope holds the ground-truth tools, then their hard negatives from `data/hard_negatives.json`
+(so traps such as *draft vs send* stay in scope), then seeded random distractors. A free-text query has no
+ground truth, so the retriever's top hits and their hard negatives come first, then the executable tools.
+`/api/runs` maps other `tool_count` values, such as the old 10/100/200/500, to the nearest allowed count.
+
 Reproduce **every table and plot** with one command (writes `results/REPORT.md`, `results/tables/`, `results/figures/`):
 
 ```bash

@@ -21,7 +21,7 @@ from agents.dynamic_agent import DynamicAgent
 from agents.llm import build_llm
 from agents.mcp_client import MultiServerClient
 from core.config import load_config
-from core.data import load_queries, load_tools
+from core.data import load_hard_negatives, load_queries, load_tools
 from core.paths import RESULTS
 from eval.subsets import global_order, global_subset, subset_for_query
 from registry.core import RegistryCore
@@ -37,6 +37,8 @@ LLM_CONFIGS = [
     {"name": "_defaults", "label": "HF local (Qwen2.5-3B, slow)"},
     {"name": "llm_mock", "label": "Mock (no LLM, plumbing only)"},
 ]
+# The demo caps the scope at 20-50 tools to stay within hosted-LLM limits (Groq free tier: ~8K tokens/min,
+# at most 128 tools per request). The eval harness (configs/_defaults.yaml) still sweeps 10-500.
 TOOL_COUNTS = [20, 30, 40, 50]
 DEFAULT_TOOL_COUNT = 30
 PRESETS = {
@@ -54,6 +56,46 @@ PRESETS = {
 def corpus():
     tools = load_tools()
     return tools, {t.tool_id: t for t in tools}, global_order([t.tool_id for t in tools])
+
+
+@lru_cache(maxsize=1)
+def hard_negatives() -> dict[str, list[str]]:
+    """tool_id -> the tools it is easily confused with (both directions)."""
+    out: dict[str, list[str]] = {}
+    for p in load_hard_negatives():
+        out.setdefault(p["tool_a"], []).append(p["tool_b"])
+        out.setdefault(p["tool_b"], []).append(p["tool_a"])
+    return out
+
+
+def _with_hard_negatives(tool_ids: list[str]) -> list[str]:
+    neg = hard_negatives()
+    return [n for t in tool_ids for n in neg.get(t, [])]
+
+
+def demo_scope(query: str, gt: list[str] | None, n: int, pipe: RetrievalPipeline) -> list[str]:
+    """The N-tool set both agents may use in a demo run.
+
+    Labeled query: ground truth, then its hard negatives (so near-duplicate traps stay in scope),
+    then the seeded permutation. Free-text query: there is no ground truth, so the retriever's
+    top hits stand in for it (plus their hard negatives), then the executable tools in seeded
+    order, then the rest. Without this, a 20-50 tool scope taken in corpus order would never
+    contain later servers such as gmail.* or sqlite.*.
+    """
+    tools, _, order = corpus()
+    if gt:
+        return subset_for_query(gt, n, order, distractors=_with_hard_negatives(gt))
+    hits = pipe.search(query, k=min(n, 10), allow_fallback=False).ids
+    executable = {t.tool_id for t in tools if t.source in ("custom", "open_source")}
+    priority = hits + _with_hard_negatives(hits) + [t for t in order if t in executable]
+    return global_subset(n, order, priority=priority)
+
+
+def normalize_tool_count(n: int) -> int:
+    """Snap legacy/out-of-range counts (e.g. the old 10/100/200/500) to the nearest allowed value."""
+    if n <= 0:
+        raise ValueError(f"tool_count must be positive (allowed: {TOOL_COUNTS})")
+    return min(TOOL_COUNTS, key=lambda c: (abs(c - n), -c))
 
 
 @lru_cache(maxsize=4)
@@ -144,8 +186,7 @@ def validate(req: RunRequest) -> None:
         raise ValueError(f"unknown retrieval_config {req.retrieval_config!r}")
     if req.llm_config not in {c["name"] for c in LLM_CONFIGS}:
         raise ValueError(f"unknown llm_config {req.llm_config!r}")
-    if req.tool_count not in TOOL_COUNTS:
-        raise ValueError(f"tool_count must be one of {TOOL_COUNTS}")
+    req.tool_count = normalize_tool_count(req.tool_count)
     if not 1 <= req.k <= 10:
         raise ValueError("k must be between 1 and 10")
 
@@ -165,13 +206,12 @@ async def run_job(job: Job) -> None:
     try:
         async with _RUN_LOCK:
             job.status = "loading"
-            tools, by_id, order = corpus()
+            tools, by_id, _ = corpus()
             pipe, cfg = await anyio.to_thread.run_sync(pipeline, req.retrieval_config)
             llm_obj = await anyio.to_thread.run_sync(llm, req.llm_config)
             tokenizer = load_config(req.llm_config).get("tokens", {}).get("tokenizer", "tiktoken:cl100k_base")
             gt = job.ground_truth
-            executable = [t.tool_id for t in tools if t.source in ("custom", "open_source")]
-            scope = subset_for_query(gt, req.tool_count, order) if gt else global_subset(req.tool_count, order, priority=executable)
+            scope = await anyio.to_thread.run_sync(demo_scope, req.query, gt, req.tool_count, pipe)
 
             async with MultiServerClient("memory") as executor:
                 if req.run_baseline:

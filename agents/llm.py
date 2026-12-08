@@ -15,8 +15,10 @@ free and reproducible (risk mitigation for API rate limits).
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import json
+import logging
 import os
 import re
 import time
@@ -27,6 +29,9 @@ from typing import Any
 
 from core.paths import CACHE, ensure
 from core.tokens import count_tokens
+
+log = logging.getLogger(__name__)
+_TOOL_USE_RETRIES = 3  # resamples after a provider rejects a tool call that could not be repaired
 
 
 class ContextOverflow(RuntimeError):
@@ -168,6 +173,7 @@ class OpenAICompatLLM(BaseLLM):
             body["tools"] = tools
             body["tool_choice"] = "auto"
         headers = {"Authorization": f"Bearer {self.api_key}"}
+        tool_use_failures = 0
         for attempt in range(8):
             t0 = time.perf_counter()  # time only the request that succeeds, not rate-limit waits
             r = httpx.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=300)
@@ -185,6 +191,23 @@ class OpenAICompatLLM(BaseLLM):
                     wait = 2 ** attempt * 2
                 time.sleep(min(60, wait + 0.5))
                 continue
+            if r.status_code == 400 and "tool_use_failed" in text and tools:
+                # The model meant to call a tool but garbled its own tool-call markup (e.g. Qwen on Groq
+                # writing `<function=search_function>` or `< parameter name="name">`), and the provider
+                # rejected the whole request. Resample a couple of times, then try to repair the output.
+                # Repair first (the intent is usually unambiguous and resampling costs a full request
+                # against the rate limit), then resample a few times with some temperature.
+                calls = repair_tool_calls(_failed_generation(r), tools)
+                if calls:
+                    log.warning("repaired malformed tool call from %s: %s", self.model, [c.name for c in calls])
+                    # the provider reports no usage for rejected requests, so estimate the prompt size
+                    est = count_tokens(json.dumps(body["messages"]) + json.dumps(tools), "tiktoken:cl100k_base")
+                    return LLMResponse("", calls, est, 0, (time.perf_counter() - t0) * 1000)
+                tool_use_failures += 1
+                if tool_use_failures <= _TOOL_USE_RETRIES:
+                    body["temperature"] = max(self.temperature, 0.7)
+                    body["seed"] = self.seed + tool_use_failures
+                    continue
             if r.status_code >= 400:
                 raise RuntimeError(f"{self.base_url} returned {r.status_code}: {r.text[:500]}")
             break
@@ -196,6 +219,88 @@ class OpenAICompatLLM(BaseLLM):
         calls = [ToolCall(c["function"]["name"], _parse_args(c["function"].get("arguments")), c.get("id") or f"call_{i}") for i, c in enumerate(msg.get("tool_calls") or [])]
         usage = data.get("usage", {})
         return LLMResponse(msg.get("content") or "", calls, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), elapsed_ms)
+
+
+def _failed_generation(r) -> str:
+    try:
+        return r.json()["error"].get("failed_generation") or ""
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return ""
+
+
+_FUNC_RE = re.compile(r"<\s*function\s*=\s*([^>\n]+?)\s*>(.*?)(?:<\s*/\s*function\s*>|$)", re.S)
+_PARAM_RES = [
+    re.compile(r"<\s*parameter\s*=\s*([\w.-]+)\s*>(.*?)<\s*/\s*parameters?\s*>", re.S),               # <parameter=k>v</parameter>
+    re.compile(r"<\s*parameter\s+name\s*=\s*[\"']?([\w.-]+)[\"']?\s*>(.*?)<\s*/\s*parameters?\s*>", re.S),  # < parameter name="k">v</parameter>
+]
+_JSON_RE = re.compile(r"\{.*\}", re.S)
+_LONE_VALUE_RE = re.compile(r"=\s*[\"']([^\"'\n<>]+)")
+
+
+def _resolve_name(raw: str, names: list[str]) -> str | None:
+    """Map a garbled function name onto exactly one offered tool, or give up."""
+    raw = raw.strip().strip("\"'")
+    if raw in names:
+        return raw
+    norm = re.sub(r"[\s-]+", "_", raw)
+    if norm in names:
+        return norm
+    low = norm.lower()
+    # search_function / searchductory -> search_tools, load_task / loadTT -> load_tool
+    by_stem = [n for n in names if len(n.split("_")[0]) >= 4 and low.startswith(n.split("_")[0].lower())]
+    if len(by_stem) == 1:
+        return by_stem[0]
+    close = difflib.get_close_matches(norm, names, n=2, cutoff=0.75)
+    return close[0] if len(close) == 1 else None
+
+
+def _coerce(value: str, prop: dict[str, Any]) -> Any:
+    value = value.strip()
+    if prop.get("type", "string") == "string":
+        return value
+    try:
+        return json.loads(value)
+    except json.JSONDecodeError:
+        return value
+
+
+def repair_tool_calls(text: str, tools: list[dict[str, Any]]) -> list[ToolCall] | None:
+    """Recover tool calls from a provider-rejected generation (Qwen-style ``<function=...>`` markup).
+
+    Strict on purpose: each call must resolve to one offered tool and end up with every required
+    parameter, otherwise None is returned and the original error stands.
+    """
+    specs = {t["function"]["name"]: t["function"].get("parameters") or {} for t in tools if "function" in t}
+    calls: list[ToolCall] = []
+    for raw_name, inner in _FUNC_RE.findall(text or ""):
+        name = _resolve_name(raw_name, list(specs))
+        if name is None:
+            return None
+        schema = specs[name]
+        props = schema.get("properties", {})
+        args: dict[str, Any] = {}
+        for rx in _PARAM_RES:
+            for k, v in rx.findall(inner):
+                args.setdefault(k, _coerce(v, props.get(k, {})))
+        if not args and (m := _JSON_RE.search(inner)):
+            try:
+                blob = json.loads(m.group(0))
+                args = blob if isinstance(blob, dict) else {}
+            except json.JSONDecodeError:
+                pass
+        required = schema.get("required", [])
+        if not args and len(required) == 1 and (m := _LONE_VALUE_RE.search(inner)):
+            # e.g. `< parameter="utility__get_current_weather">` or `<Cat name="utility__get_current_weather`
+            args = {required[0]: _coerce(m.group(1), props.get(required[0], {}))}
+        unknown = [k for k in args if k not in props]
+        missing = [k for k in schema.get("required", []) if k not in args]
+        if len(unknown) == 1 and len(missing) == 1:  # e.g. load_tool(tool=...) -> load_tool(name=...)
+            args[missing[0]] = _coerce(str(args.pop(unknown[0])), props.get(missing[0], {}))
+            missing = []
+        if missing:
+            return None
+        calls.append(ToolCall(name, {k: v for k, v in args.items() if k in props} if props else args))
+    return calls or None
 
 
 # --------------------------------------------------------------------------- Hugging Face local

@@ -8,13 +8,7 @@ function Tab({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <NavLink
       to={to}
-      className={({ isActive }) =>
-        `rounded-md px-3 py-1.5 text-sm font-medium transition ${
-          isActive
-            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-            : 'text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800'
-        }`
-      }
+      className={({ isActive }) => `brut-btn px-3 py-1.5 text-xs ${isActive ? 'bg-ink text-white' : 'bg-white'}`}
     >
       {children}
     </NavLink>
@@ -24,22 +18,28 @@ function Tab({ to, children }: { to: string; children: React.ReactNode }) {
 export default function App() {
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div>
-            <h1 className="text-lg font-semibold">Scalable Tool Retrieval for LLM Agents</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              All N tool schemas in the prompt vs. an agent that starts with only <code>search_tools</code> and{' '}
-              <code>load_tool</code>
-            </p>
+      <header className="sticky top-0 z-10 border-b-[3px] border-ink bg-pop-yellow">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+          <div className="flex items-center gap-3">
+            <div aria-hidden className="grid h-11 w-11 shrink-0 place-items-center border-[3px] border-ink bg-pop-pink font-mono text-lg font-bold shadow-brut-sm">
+              N→k
+            </div>
+            <div>
+              <h1 className="text-xl leading-tight font-bold tracking-tight uppercase sm:text-2xl">Scalable Tool Retrieval for LLM Agents</h1>
+              <p className="text-xs font-medium">
+                All N tool schemas in the prompt vs. an agent that starts with only{' '}
+                <code className="border-2 border-ink bg-white px-1 font-mono">search_tools</code> and{' '}
+                <code className="border-2 border-ink bg-white px-1 font-mono">load_tool</code>
+              </p>
+            </div>
           </div>
-          <nav className="flex gap-1">
+          <nav className="flex gap-3">
             <Tab to="/compare">Compare agents</Tab>
             <Tab to="/results">Evaluation results</Tab>
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main className="mx-auto max-w-7xl px-4 py-8">
         <Routes>
           <Route path="/" element={<Navigate to="/compare" replace />} />
           <Route path="/compare" element={<Compare />} />

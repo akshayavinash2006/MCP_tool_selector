@@ -23,9 +23,28 @@ def test_options(client):
 
 
 def test_run_rejects_bad_input(client):
-    assert client.post("/api/runs", json={"query": "hi", "tool_count": 7}).status_code == 400
+    assert client.post("/api/runs", json={"query": "hi", "tool_count": 0}).status_code == 400
     assert client.post("/api/runs", json={"query": "hi", "llm_config": "nope"}).status_code == 400
     assert client.get("/api/runs/missing").status_code == 404
+
+
+def test_legacy_tool_counts_are_snapped():
+    from api.service import normalize_tool_count
+
+    assert [normalize_tool_count(n) for n in (10, 20, 25, 34, 50, 100, 500)] == [20, 20, 30, 30, 50, 50, 50]
+
+
+def test_demo_scope_keeps_hard_negatives_and_reachable_tools():
+    from api.service import demo_scope, ground_truth, pipeline
+
+    pipe, _ = pipeline("bm25")
+    trap = "Write an email to the HOD but don't send it yet, it's about extending the synopsis deadline"
+    gt = ground_truth(trap)
+    scope = demo_scope(trap, gt, 20, pipe)
+    assert len(scope) == 20 and set(gt) <= set(scope) and "gmail.send_email" in scope
+
+    free = demo_scope("Email my professor that I'll be late", None, 30, pipe)
+    assert len(free) == 30 and any(t.startswith("gmail.") for t in free)
 
 
 def test_run_end_to_end_with_mock_llm(client):

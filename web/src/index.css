@@ -1,29 +1,73 @@
 @import "tailwindcss";
 
+/* Neo-brutalist theme: flat bright fills, 3px black outlines, hard offset shadows, no blur, no gradients. */
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-ink: #000000;
+  --color-paper: #fff8e7;
+  --color-pop-yellow: #ffe14d;
+  --color-pop-pink: #ff8fc7;
+  --color-pop-blue: #7cc4ff;
+  --color-pop-green: #6ee7a8;
+  --color-pop-red: #ff6b6b;
+  --color-pop-orange: #ffad5c;
+  --color-pop-violet: #b9a3ff;
+
+  --shadow-brut-sm: 2px 2px 0 0 #000;
+  --shadow-brut: 4px 4px 0 0 #000;
+  --shadow-brut-lg: 6px 6px 0 0 #000;
+}
+
 @layer base {
+  html {
+    color-scheme: light;
+  }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-paper font-sans text-ink antialiased;
+    /* faint dot grid behind everything */
+    background-image: radial-gradient(#00000014 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  input[type="range"],
+  input[type="checkbox"] {
+    accent-color: #000;
+  }
+  ::selection {
+    @apply bg-pop-yellow text-ink;
   }
 }
 
-/* chart tokens: categorical slots from the validated reference palette, stepped per mode */
-:root {
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
-  --series-4: #eda100;
-  --chart-grid: #e2e8f0;
-  --chart-axis: #64748b;
-  --chart-surface: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --chart-grid: #1e293b;
-    --chart-axis: #94a3b8;
-    --chart-surface: #0f172a;
+@layer components {
+  /* buttons physically "press" into their shadow */
+  .brut-btn {
+    @apply inline-flex items-center justify-center border-[3px] border-ink px-4 py-2 font-bold tracking-wide uppercase shadow-brut transition-[transform,box-shadow] duration-100;
   }
+  .brut-btn:hover:not(:disabled) {
+    @apply -translate-x-0.5 -translate-y-0.5 shadow-brut-lg;
+  }
+  .brut-btn:active:not(:disabled) {
+    @apply translate-x-1 translate-y-1 shadow-none;
+  }
+  .brut-btn:disabled {
+    @apply cursor-not-allowed opacity-60 shadow-none;
+  }
+  .brut-field {
+    @apply w-full border-[3px] border-ink bg-white px-3 py-2 text-sm font-medium shadow-brut-sm outline-none focus:bg-pop-yellow/30 focus:shadow-brut;
+  }
+  .brut-label {
+    @apply mb-1.5 block text-xs font-bold tracking-wider uppercase;
+  }
+}
+
+/* chart tokens: saturated flat fills that read on white with black outlines */
+:root {
+  --series-1: #2563eb;
+  --series-2: #f43f5e;
+  --series-3: #059669;
+  --series-4: #d97706;
+  --chart-grid: #00000022;
+  --chart-axis: #000000;
+  --chart-surface: #ffffff;
 }
