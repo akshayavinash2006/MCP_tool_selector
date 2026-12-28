@@ -24,6 +24,7 @@ results/cache/
 results/mlflow.db
 results/sandbox/
 results/demo_sandbox/
+results/sim_sandbox/
 data/sandbox/
 mlruns/
 wandb/

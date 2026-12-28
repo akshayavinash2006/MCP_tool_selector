@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation · Scalable Tool Retrieval for LLM Agents</title>
+<style>
+:root{--ink:#000;--paper:#fff8e7;--y:#ffe14d;--pink:#ff8fc7;--blue:#7cc4ff;--green:#6ee7a8;--red:#ff6b6b;--orange:#ffad5c;--violet:#b9a3ff;
+--sans:"Space Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:radial-gradient(#00000014 1px,transparent 1px);background-size:18px 18px;font-family:var(--sans);color:var(--ink)}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 60px}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 #000}
+h1{font-size:28px;margin:0;letter-spacing:-.5px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--ink);color:#fff;padding:1px 7px;font-size:12px}
+.sub{font-size:13px;margin-top:4px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:16px 20px;background:var(--y)}
+.btn{font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border:3px solid var(--ink);background:#fff;padding:8px 14px;box-shadow:4px 4px 0 #000;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.primary{background:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font:inherit;font-size:13px;font-weight:600;border:3px solid var(--ink);background:#fff;padding:6px 10px;cursor:pointer;box-shadow:2px 2px 0 #000;text-align:left;max-width:330px}
+.chip .t{font-size:10px;font-weight:800;text-transform:uppercase;padding:0 5px;margin-right:6px;border:2px solid var(--ink)}
+.chip .t.single{background:var(--blue)}.chip .t.multi{background:var(--pink)}
+.chip.on{background:var(--y);box-shadow:none;transform:translate(2px,2px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.grid>div{min-width:0}
+.panel{padding:14px 16px}
+/* haystack */
+#hay{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin-top:6px}
+.cell{aspect-ratio:1;border:1px solid #0003;position:relative;transition:transform .3s}
+.cell.custom{background:#ffd9a8}.cell.open_source{background:#c8e6ff}.cell.registry{background:#e8e0ff}.cell.synthetic{background:#eee}
+#hay.dim .cell{opacity:.25}
+#hay .cell.bm{background:var(--orange);opacity:1;border-color:#000}
+#hay .cell.dn{background:var(--blue);opacity:1;border-color:#000}
+#hay .cell.bm.dn{background:var(--violet)}
+#hay .cell.fin{background:var(--green);opacity:1;border:2px solid #000;transform:scale(1.5);z-index:2}
+#hay .cell.tgt{background:var(--y);outline:3px solid #000;transform:scale(1.9);z-index:3;animation:pulse 1s infinite}
+@keyframes pulse{50%{outline-color:var(--red)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border:1px solid #000;display:inline-block}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.col{border:3px solid var(--ink);background:#fff;min-height:270px;min-width:0;display:flex;flex-direction:column}
+.col .hd{padding:6px 8px;font-weight:800;font-size:12px;text-transform:uppercase;border-bottom:3px solid var(--ink)}
+.col .hd small{display:block;font-weight:500;text-transform:none;font-size:10.5px}
+.col.c1 .hd{background:var(--orange)}.col.c2 .hd{background:var(--blue)}.col.c3 .hd{background:var(--violet)}.col.c4 .hd{background:var(--green)}
+.col .ms{font-family:var(--mono);font-size:10px;padding:2px 8px;border-bottom:1px dashed #0005;text-align:right}
+.row{display:flex;gap:6px;align-items:baseline;padding:3px 8px;font-family:var(--mono);font-size:11px;border-bottom:1px solid #0001;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.row.in{opacity:1;transform:none}
+.row b{width:16px;flex:none}
+.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{flex:none;color:#555}
+.row.tgt{background:var(--y);font-weight:700;outline:2px solid #000}
+.miss{font-size:11px;padding:6px 8px;margin-top:auto;border-top:2px solid #000;background:#fff0f0;display:none}
+/* transcript */
+#log{height:560px;overflow-y:auto;overflow-x:hidden;padding:4px 4px 10px;scroll-behavior:smooth}
+.msg{border:3px solid var(--ink);margin:10px 4px;padding:8px 10px;font-size:13px;box-shadow:3px 3px 0 #000;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(6px);opacity:0}}
+.msg .who{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.msg.user{background:var(--blue);margin-right:60px}
+.msg.agent{background:#fff;margin-left:30px}
+.msg.reg{background:#f2edff;margin-left:30px}
+.msg.srv{background:#e6fff1;margin-left:30px}
+.msg.done{background:var(--y)}
+.msg pre{margin:6px 0 0;font-family:var(--mono);font-size:11px;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;background:#0000000a;padding:6px;border:1px solid #0002}
+code{font-family:var(--mono);font-size:12px;background:#0000000d;padding:0 3px}
+/* context meter */
+.meter{margin:8px 0 14px}
+.meter .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
+.bar{height:26px;border:3px solid var(--ink);background:#fff;position:relative;overflow:hidden}
+.bar .fill{height:100%;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar .fill.base{background:var(--red)}.bar .fill.ret{background:var(--green)}
+.bar .cap{position:absolute;top:0;bottom:0;border-left:3px dashed #000}
+.big{font-size:44px;font-weight:800;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kpi{border:3px solid var(--ink);padding:8px 10px;background:#fff}
+.kpi .v{font-size:24px;font-weight:800}.kpi .k{font-size:11px;text-transform:uppercase;font-weight:700}
+/* scaling */
+.seg{display:inline-flex;border:3px solid var(--ink);box-shadow:3px 3px 0 #000}
+.seg button{font:inherit;font-weight:700;border:0;border-right:3px solid var(--ink);background:#fff;padding:6px 12px;cursor:pointer}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--y)}
+.note{font-size:12px;padding:10px 14px;background:#fff;border:3px dashed var(--ink);margin-top:20px;line-height:1.5}
+.progress{height:8px;border:2px solid #000;background:#fff;margin-top:8px}
+.progress div{height:100%;background:var(--ink);width:0;transition:width .3s}
+.stage{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:4px 8px;display:inline-block;margin-top:6px;min-height:24px}
+svg text{font-family:var(--sans)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.pipe{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="box">
+  <div>
+    <h1>Scalable Tool Retrieval for LLM Agents: live simulation</h1>
+    <div class="sub">An LLM agent with access to <b id="nTools">500</b> MCP tools that only sees the few it needs. Pick a request and press <b>Play</b> (Space) or <b>Step</b> (→).</div>
+    <div class="stage" id="stage">Ready</div>
+  </div>
+  <div style="min-width:300px">
+    <div class="controls">
+      <button class="btn primary" id="play">▶ Play</button>
+      <button class="btn" id="step">Step →</button>
+      <button class="btn" id="reset">↺ Reset</button>
+    </div>
+    <div class="controls" style="margin-top:10px;font-size:12px;font-weight:700">
+      SPEED <input type="range" id="speed" min="0.5" max="3" step="0.25" value="1" style="width:120px"> <span id="speedv">1×</span>
+    </div>
+    <div class="progress"><div id="prog"></div></div>
+  </div>
+</header>
+
+<div class="chips" id="chips"></div>
+
+<div class="grid">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <section class="box panel">
+      <h2><span class="n">1</span> The haystack: every tool the agent could use</h2>
+      <div style="font-size:12px">Each square is one MCP tool. The agent never sees all of them: the retriever lights up candidates and the agent only loads the winners.</div>
+      <div id="hay"></div>
+      <div class="legend">
+        <span><i style="background:#ffd9a8"></i>custom servers (27)</span>
+        <span><i style="background:#c8e6ff"></i>open-source ports (39)</span>
+        <span><i style="background:#e8e0ff"></i>registry / ToolBench (175)</span>
+        <span><i style="background:#eee"></i>synthetic distractors (259)</span>
+        <span><i style="background:var(--orange)"></i>BM25 hit</span>
+        <span><i style="background:var(--blue)"></i>dense hit</span>
+        <span><i style="background:var(--violet)"></i>both</span>
+        <span><i style="background:var(--green)"></i>final top-5</span>
+        <span><i style="background:var(--y);outline:2px solid #000"></i>tool used</span>
+      </div>
+    </section>
+
+    <section class="box panel">
+      <h2><span class="n">3</span> Context window: tool definitions sent to the LLM</h2>
+      <div class="meter">
+        <div class="lab"><span>Baseline agent: all <span class="nT">500</span> schemas in every prompt</span><span id="bTok">0</span></div>
+        <div class="bar"><div class="fill base" id="bFill"></div><div class="cap" id="capLine" title="8K-token context"></div></div>
+      </div>
+      <div class="meter">
+        <div class="lab"><span>Our agent: 2 meta-tools + loaded tools only</span><span id="rTok">0</span></div>
+        <div class="bar"><div class="fill ret" id="rFill"></div></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Token reduction</div><div class="v" id="kRed">–</div></div>
+        <div class="kpi"><div class="k">Retrieval latency</div><div class="v" id="kLat">–</div></div>
+        <div class="kpi"><div class="k">Correct tool rank</div><div class="v" id="kRank">–</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display:flex;flex-direction:column">
+    <section class="box panel" style="flex:1">
+      <h2><span class="n">4</span> Agent transcript (MCP calls)</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</div>
+
+<section class="box panel" style="margin-top:20px">
+      <h2><span class="n">2</span> Retrieval pipeline <span id="sq" style="text-transform:none;letter-spacing:0;font-weight:500;font-family:var(--mono);font-size:12px"></span></h2>
+      <div class="pipe">
+        <div class="col c1"><div class="hd">BM25<small>keyword match</small></div><div class="ms" id="ms0"></div><div class="rows" id="c0"></div><div class="miss" id="m0"></div></div>
+        <div class="col c2"><div class="hd">Dense (bge)<small>meaning / embeddings</small></div><div class="ms" id="ms1"></div><div class="rows" id="c1"></div><div class="miss" id="m1"></div></div>
+        <div class="col c3"><div class="hd">RRF fusion<small>merge both rankings</small></div><div class="ms" id="ms2"></div><div class="rows" id="c2"></div><div class="miss" id="m2"></div></div>
+        <div class="col c4"><div class="hd">Cross-encoder<small>rerank → top 5</small></div><div class="ms" id="ms3"></div><div class="rows" id="c3"></div><div class="miss" id="m3"></div></div>
+      </div>
+    </section>
+
+<section class="box panel" style="margin-top:20px">
+  <h2><span class="n">5</span> What happens as the number of tools grows (measured, results/tables)</h2>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px">
+    <b>Tools available:</b>
+    <div class="seg" id="seg"></div>
+    <span id="scaleTxt"></span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px">
+    <div><div style="font-weight:700;font-size:13px;margin-bottom:6px">Prompt tokens per LLM call</div><svg id="tokChart" viewBox="0 0 560 260" width="100%"></svg></div>
+    <div><div style="font-weight:700;font-size:13px;margin-bottom:6px">Recall@5: is the right tool in the top 5?</div><svg id="recChart" viewBox="0 0 560 260" width="100%"></svg></div>
+  </div>
+</section>
+
+<div class="note">
+  <b>What is real here:</b> every ranking, score, latency, tool schema, token count and tool output on this page was produced by the project's own code
+  (<code>retrieval/</code> pipeline with config <code id="cfgName"></code> over all 500 tools, the FastMCP servers in <code>servers/</code>, and the token counter in <code>core/tokens.py</code>),
+  recorded by <code>python -m scripts.make_simulation</code>. Section 5 uses the evaluation tables in <code>results/tables/</code>.
+  <b>What is replayed:</b> the LLM's decisions (the search text it sends and the arguments it fills in) are scripted from the labelled queries,
+  so this page runs offline without an API key or GPU. For live LLM runs use the web app (<code>python -m api</code>).
+</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.SIM;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-IN");
+const short = id => id;
+
+// ---------- measured scaling data (results/tables/tokens.md, recall5_by_tool_count.md) ----------
+const NS = [10, 50, 100, 200, 500];
+const TOK = {base: [986, 4712, 9299, 18344, 46571], ret: [720, 729, 730, 729, 726]};
+const REC = {
+  "BM25 only": {c: "#ffad5c", v: [0.722, 0.698, 0.661, 0.601, 0.490]},
+  "Dense (bge) only": {c: "#7cc4ff", v: [0.984, 0.907, 0.819, 0.754, 0.688]},
+  "Hybrid RRF + expansion": {c: "#18a058", v: [1.000, 0.988, 0.940, 0.889, 0.756]},
+};
+
+// ---------- haystack ----------
+const hay = $("hay"), cellOf = {};
+D.corpus.forEach(t => { const c = document.createElement("div"); c.className = "cell " + t.source; c.title = t.id + " (" + t.server + ")"; hay.appendChild(c); cellOf[t.id] = c; });
+$("nTools").textContent = D.n_tools; document.querySelectorAll(".nT").forEach(e => e.textContent = D.n_tools);
+$("cfgName").textContent = D.config;
+const MAXTOK = D.baseline_tool_tokens;
+$("capLine").style.left = (8192 / MAXTOK * 100) + "%";
+
+function clearHay() { hay.classList.remove("dim"); Object.values(cellOf).forEach(c => c.classList.remove("bm", "dn", "fin", "tgt")); }
+
+// ---------- pipeline columns ----------
+const COLS = [
+  {list: "bm25", key: "bm25_score", rank: "bm25_rank", ms: "bm25_ms", f: v => v.toFixed(2)},
+  {list: "dense", key: "dense_bge_score", rank: "dense_bge_rank", ms: "dense_bge_ms", f: v => v.toFixed(3)},
+  {list: "rrf", key: "rrf_score", ms: "fusion_ms", f: v => v.toFixed(4)},
+  {list: "final", key: "rerank_score", ms: "rerank_ms", f: v => v.toFixed(4)},
+];
+function clearCols() { for (let i = 0; i < 4; i++) { $("c" + i).innerHTML = ""; $("m" + i).style.display = "none"; $("ms" + i).textContent = ""; } $("sq").textContent = ""; }
+function fillCol(i, st) {
+  const col = COLS[i], el = $("c" + i); el.innerHTML = "";
+  const ids = st[col.list];
+  ids.forEach((id, j) => {
+    const s = (st.scores[id] || {})[col.key];
+    const r = document.createElement("div");
+    r.className = "row" + (id === st.tool ? " tgt" : "");
+    r.innerHTML = `<b>${j + 1}</b><span class="nm" title="${id}">${short(id)}</span><span class="sc">${s == null ? "" : col.f(s)}</span>`;
+    el.appendChild(r);
+    setTimeout(() => r.classList.add("in"), 40 + j * 55 / speed());
+  });
+  const t = st.timings[col.ms]; $("ms" + i).textContent = t == null ? "" : t + " ms";
+  const m = $("m" + i);
+  if (!ids.includes(st.tool)) {
+    const rk = col.rank && (st.scores[st.tool] || {})[col.rank];
+    m.innerHTML = `⚠ <b>${st.tool.split(".")[1]}</b> ${rk ? "is only rank " + rk + " here" : "is not in this list"}`;
+    m.style.display = "block";
+  }
+}
+
+// ---------- transcript ----------
+const log = $("log");
+function say(cls, who, html) { const m = document.createElement("div"); m.className = "msg " + cls; m.innerHTML = `<div class="who">${who}</div>${html}`; log.appendChild(m); log.scrollTop = log.scrollHeight; }
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+const pretty = s => { try { return JSON.stringify(JSON.parse(s), null, 1); } catch { return s; } };
+
+// ---------- meters ----------
+function setMeters(base, ret, totalLat) {
+  $("bFill").style.width = (base / MAXTOK * 100) + "%"; $("bTok").textContent = base ? fmt(base) + " tokens" : "0";
+  $("rFill").style.width = Math.max(ret / MAXTOK * 100, ret ? 0.6 : 0) + "%"; $("rTok").textContent = ret ? fmt(ret) + " tokens" : "0";
+  $("kRed").textContent = base && ret ? (100 * (1 - ret / base)).toFixed(1) + "%" : "–";
+  if (totalLat != null) $("kLat").textContent = Math.round(totalLat) + " ms";
+}
+
+// ---------- timeline ----------
+let sc = 0, events = [], pos = 0, timer = null, latSum = 0;
+const speed = () => parseFloat($("speed").value);
+
+function build(s) {
+  const ev = [];
+  ev.push({t: "User sends a request", d: 1200, f: () => {
+    say("user", "User", esc(s.text));
+    setMeters(MAXTOK, D.meta_tool_tokens, null);
+    say("agent", "Agent sees", `Only 2 tools: <code>search_tools</code>, <code>load_tool</code> (${D.meta_tool_tokens} tokens), not ${D.n_tools} tools (${fmt(MAXTOK)} tokens). The baseline agent would get all of them.`);
+  }});
+  s.steps.forEach((st, k) => {
+    const fn = st.tool.replace(".", "__");
+    ev.push({t: `Step ${k + 1}: agent searches the registry`, d: 1300, f: () => {
+      clearHay(); clearCols(); $("sq").textContent = `search_tools("${st.search}")`;
+      say("agent", "Agent → Registry MCP", `<code>search_tools(query="${esc(st.search)}", k=5)</code>`);
+    }});
+    ev.push({t: "BM25 ranks tools by keyword overlap", d: 1500, f: () => { hay.classList.add("dim"); st.bm25.forEach(id => cellOf[id] && cellOf[id].classList.add("bm")); fillCol(0, st); }});
+    ev.push({t: "Dense retriever ranks tools by meaning", d: 1500, f: () => { st.dense.forEach(id => cellOf[id] && cellOf[id].classList.add("dn")); fillCol(1, st); }});
+    ev.push({t: "Reciprocal Rank Fusion merges both lists", d: 1500, f: () => { fillCol(2, st); }});
+    ev.push({t: "Cross-encoder reranks; top 5 returned", d: 1900, f: () => {
+      Object.values(cellOf).forEach(c => c.classList.remove("bm", "dn"));
+      st.final.forEach(id => cellOf[id] && cellOf[id].classList.add("fin"));
+      cellOf[st.tool] && cellOf[st.tool].classList.add("tgt");
+      fillCol(3, st);
+      latSum += st.timings.retrieval_ms; setMeters(MAXTOK, k ? s.steps[k - 1].tokens_after : D.meta_tool_tokens, latSum);
+      $("kRank").textContent = st.rank ? "#" + st.rank + " of " + D.n_tools : "miss";
+      const lines = st.final.map((id, j) => `${j + 1}. ${id.replace(".", "__")}   ${(st.scores[id] || {}).rerank_score ?? ""}`).join("\n");
+      say("reg", "Registry → Agent", `Top 5 of ${D.n_tools} in <b>${st.timings.retrieval_ms} ms</b><pre>${esc(lines)}</pre>`);
+    }});
+    ev.push({t: "Agent loads only the tool it needs", d: 1600, f: () => {
+      say("agent", "Agent → Registry MCP", `<code>load_tool(name="${fn}")</code>`);
+      say("reg", "Registry → Agent", `Full schema added to the agent's tool list:<pre>${esc(JSON.stringify(st.schema.function, null, 1))}</pre>`);
+      setMeters(MAXTOK, st.tokens_after, latSum);
+    }});
+    ev.push({t: "Agent calls the tool (proxied to its MCP server)", d: 1900, f: () => {
+      say("agent", "Agent → " + st.schema.function.name.split("__")[0] + " server", `<code>${fn}(${esc(JSON.stringify(st.args))})</code>`);
+      say("srv", st.ok ? "Tool result (real server output)" : "Tool error", `<pre>${esc(pretty(st.result))}</pre>`);
+    }});
+  });
+  ev.push({t: "Done", d: 0, f: () => {
+    const last = s.steps[s.steps.length - 1];
+    say("done", "Summary", `${s.steps.length} tool call${s.steps.length > 1 ? "s" : ""} completed. The LLM saw <b>${fmt(last.tokens_after)}</b> tokens of tool definitions instead of <b>${fmt(MAXTOK)}</b>
+      (<b>${(100 * (1 - last.tokens_after / MAXTOK)).toFixed(1)}% fewer</b>). At ${D.n_tools} tools the baseline does not even fit: Groq accepts at most 128 tools per request, so it fails with context overflow.`);
+  }});
+  return ev;
+}
+
+function select(i) {
+  stop(); sc = i; pos = 0; latSum = 0;
+  document.querySelectorAll(".chip").forEach((c, j) => c.classList.toggle("on", j === i));
+  events = build(D.scenarios[i]);
+  log.innerHTML = ""; clearHay(); clearCols(); setMeters(0, 0, null);
+  $("kLat").textContent = "–"; $("kRank").textContent = "–";
+  $("stage").textContent = "Ready: press Play or Step"; $("prog").style.width = "0";
+  $("step").disabled = false; $("play").disabled = false;
+}
+function next() {
+  if (pos >= events.length) { stop(); return false; }
+  const e = events[pos++]; e.f();
+  $("stage").textContent = `[${pos}/${events.length}] ${e.t}`;
+  $("prog").style.width = (pos / events.length * 100) + "%";
+  if (pos >= events.length) { $("step").disabled = true; stop(); $("play").disabled = true; }
+  return e;
+}
+function loop() { const e = next(); if (e && pos < events.length) timer = setTimeout(loop, e.d / speed()); }
+function play() { if (timer) { stop(); return; } $("play").textContent = "❚❚ Pause"; loop(); }
+function stop() { clearTimeout(timer); timer = null; $("play").textContent = "▶ Play"; }
+
+D.scenarios.forEach((s, i) => {
+  const b = document.createElement("button"); b.className = "chip";
+  b.innerHTML = `<span class="t ${s.type}">${s.type}</span>${esc(s.text)}`;
+  b.onclick = () => select(i); $("chips").appendChild(b);
+});
+$("play").onclick = play;
+$("step").onclick = () => { stop(); next(); };
+$("reset").onclick = () => select(sc);
+$("speed").oninput = () => $("speedv").textContent = speed() + "×";
+document.addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); if (!$("play").disabled) play(); }
+  else if (e.code === "ArrowRight") { stop(); next(); }
+  else if (e.key === "r" || e.key === "R") select(sc);
+  else if (/^[1-9]$/.test(e.key) && D.scenarios[+e.key - 1]) select(+e.key - 1);
+});
+
+// ---------- scaling charts ----------
+function chart(svg, series, yMax, yFmt, sel, logY, legendY) {
+  const W = 560, H = 260, L = 58, R = 16, T = 14, B = 34;
+  const x = i => L + i * (W - L - R) / (NS.length - 1);
+  const y = v => logY ? T + (H - T - B) * (1 - (Math.log10(v) - 2) / (Math.log10(yMax) - 2)) : T + (H - T - B) * (1 - v / yMax);
+  let h = "";
+  const ticks = logY ? [100, 1000, 10000, 50000] : [0, .25, .5, .75, 1];
+  ticks.forEach(v => { h += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#0002"/><text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end">${yFmt(v)}</text>`; });
+  NS.forEach((n, i) => { h += `<text x="${x(i)}" y="${H - 12}" font-size="12" text-anchor="middle" font-weight="${i === sel ? 800 : 400}">${n}</text>`; });
+  h += `<rect x="${x(sel) - 16}" y="${T}" width="32" height="${H - T - B}" fill="#ffe14d55" stroke="#000" stroke-width="2"/>`;
+  Object.entries(series).forEach(([name, s], si) => {
+    h += `<polyline fill="none" stroke="${s.c}" stroke-width="4" points="${s.v.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>`;
+    s.v.forEach((v, i) => h += `<rect x="${x(i) - 5}" y="${y(v) - 5}" width="10" height="10" fill="${s.c}" stroke="#000" stroke-width="2"/>`);
+    const ly = (legendY ?? T + 6) + si * 18;
+    h += `<rect x="${L + 10}" y="${ly}" width="12" height="12" fill="${s.c}" stroke="#000" stroke-width="2"/><text x="${L + 28}" y="${ly + 10}" font-size="12" font-weight="700">${name}: ${yFmt(s.v[sel])}</text>`;
+  });
+  svg.innerHTML = h;
+}
+function scale(i) {
+  document.querySelectorAll("#seg button").forEach((b, j) => b.classList.toggle("on", j === i));
+  chart($("tokChart"), {"Baseline (all tools)": {c: "#ff6b6b", v: TOK.base}, "Retrieval agent": {c: "#18a058", v: TOK.ret}}, 60000, v => v >= 1000 ? Math.round(v / 1000) + "K" : v, i, true);
+  chart($("recChart"), REC, 1, v => v.toFixed(2), i, false, 160);
+  const red = (100 * (1 - TOK.ret[i] / TOK.base[i])).toFixed(1);
+  $("scaleTxt").innerHTML = `At <b>${NS[i]}</b> tools: baseline prompt <b>${fmt(TOK.base[i])}</b> tokens vs ours <b>${fmt(TOK.ret[i])}</b> (<b>${red}%</b> smaller)${NS[i] > 128 ? ". <b style='background:#ff6b6b;padding:0 4px;border:2px solid #000'>Baseline overflows: over 128 tools</b>" : ""}`;
+}
+NS.forEach((n, i) => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => scale(i); $("seg").appendChild(b); });
+scale(4);
+// URL options: #3 opens scenario 3, #play autoplays at 3x, #play=7 autoplays scenario 7
+const hm = location.hash.match(/^#(play)?=?(\d+)?$/) || [];
+select(hm[2] && D.scenarios[hm[2] - 1] ? hm[2] - 1 : 1);
+if (hm[1]) { $("speed").value = 3; $("speedv").textContent = "3×"; play(); }
+</script>
+</body>
+</html>

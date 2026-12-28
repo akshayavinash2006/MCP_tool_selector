@@ -3,7 +3,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { api, type AgentResult, type Results, type Row } from '../api'
 import LineChartCard, { type Series } from '../components/LineChartCard'
-import { Badge, Card, ErrorBox, Spinner, fmt } from '../components/ui'
+import { Badge, Card, ErrorBox, SectionTitle, Spinner, fmt } from '../components/ui'
 
 // A small fixed set keeps lines distinguishable; the full numbers are in the table below.
 const RECALL_SERIES: Series[] = [
@@ -15,20 +15,20 @@ const RECALL_SERIES: Series[] = [
 const TOOL_COUNTS = ['10', '50', '100', '200', '500']
 
 function DataTable({ rows, digits = 3 }: { rows: Row[]; digits?: number }) {
-  if (!rows.length) return <p className="text-sm font-medium">No data yet.</p>
+  if (!rows.length) return <p className="text-sm text-muted">No data yet.</p>
   const cols = Object.keys(rows[0])
   return (
-    <div className="overflow-x-auto border-[3px] border-ink">
+    <div className="overflow-x-auto rounded-xl border border-edge shadow-elev-1">
       <table className="w-full text-left font-mono text-xs tabular-nums">
-        <thead className="bg-ink text-white">
-          <tr>{cols.map((c) => <th key={c} className="px-2 py-1.5 font-bold">{c}</th>)}</tr>
+        <thead className="bg-canvas text-muted">
+          <tr>{cols.map((c) => <th key={c} className="px-2.5 py-2 font-semibold">{c}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className={`border-t-2 border-ink ${i % 2 ? 'bg-paper' : 'bg-white'}`}>
+            <tr key={i} className={`border-t border-edge ${i % 2 ? 'bg-gray-50' : 'bg-surface'} hover:bg-indigo-50/50`}>
               {cols.map((c) => {
                 const v = r[c]
-                return <td key={c} className="px-2 py-1.5">{typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(digits)) : String(v)}</td>
+                return <td key={c} className="px-2.5 py-1.5">{typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(digits)) : String(v)}</td>
               })}
             </tr>
           ))}
@@ -70,7 +70,7 @@ export default function ResultsPage() {
   }, [data])
 
   if (error) return <ErrorBox>Cannot load results — {error}</ErrorBox>
-  if (!data) return <div className="flex items-center gap-2 text-sm font-bold uppercase"><Spinner /> Loading…</div>
+  if (!data) return <div className="flex items-center gap-2 text-sm text-muted"><Spinner /> Loading…</div>
 
   const t = data.tables
   const tokens = (t.tokens ?? []).map((r) => ({ tool_count: r.tool_count as number, baseline: r.baseline_prompt_tokens as number, retrieval: r.retrieval_prompt_tokens as number }))
@@ -80,7 +80,7 @@ export default function ResultsPage() {
   const agentSeriesDef: Series[] = [{ key: 'baseline', label: 'Baseline (all tools)', slot: 2 }, { key: 'dynamic', label: 'Retrieval agent', slot: 1 }]
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       {(t.targets ?? []).length > 0 && (
         <Card title="Targets" accent="green">
           <ul className="space-y-2 text-sm">
@@ -88,25 +88,25 @@ export default function ResultsPage() {
               <li key={i} className="flex flex-wrap items-center gap-2">
                 <Badge tone={r.met === 'yes' || r.met === true ? 'green' : 'red'}>{r.met === 'yes' || r.met === true ? '✓ met' : '✗ not met'}</Badge>
                 <span>{String(r.target)}</span>
-                <span className="font-mono font-semibold">— {String(r.value)}</span>
+                <span className="font-mono font-medium text-muted">— {String(r.value)}</span>
               </li>
             ))}
           </ul>
         </Card>
       )}
 
-      <section className="space-y-3">
-        <h2 className="inline-block border-[3px] border-ink bg-ink px-3 py-1 text-sm font-bold tracking-widest text-white uppercase shadow-brut-sm">End-to-end agent</h2>
+      <section className="space-y-4">
+        <SectionTitle>End-to-end agent</SectionTitle>
         {data.agent.length === 0 ? (
-          <Card><p className="text-sm font-medium">No agent runs yet. Run <code className="border-2 border-ink bg-pop-yellow px-1 font-mono">python -m scripts.run_eval --suite agent --llm-config llm_groq</code>.</p></Card>
+          <Card><p className="text-sm text-muted">No agent runs yet. Run <code className="layer-code">python -m scripts.run_eval --suite agent --llm-config llm_groq</code>.</p></Card>
         ) : (
           <>
-            <div className="flex flex-wrap gap-3 text-xs font-medium">
+            <div className="flex flex-wrap gap-3 text-xs text-muted">
               {data.agent.map((a) => (
                 <span key={a.run_id}><Badge>{a.config_name}</Badge> {a.model ?? ''} · {a.points.reduce((s, p) => s + p.n, 0)} queries · {a.run_id}</span>
               ))}
             </div>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
               <LineChartCard accent="violet" title="Tool-selection accuracy" caption="Share of queries where the agent called the ground-truth tool(s). Baseline errors at N > 128 are provider tool-count limits."
                 data={agentAcc} x="tool_count" xLabel="tools available (N)" series={agentSeriesDef} format={fmt.pct} domain={[0, 1]} />
               <LineChartCard accent="orange" title="Prompt tokens per query" caption="Summed over every LLM call in the episode. Averaged over queries where the LLM ran; a missing point means every request was rejected (prompt or tool list too large)."
@@ -116,9 +116,9 @@ export default function ResultsPage() {
         )}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="inline-block border-[3px] border-ink bg-ink px-3 py-1 text-sm font-bold tracking-widest text-white uppercase shadow-brut-sm">Retrieval</h2>
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+      <section className="space-y-4">
+        <SectionTitle>Retrieval</SectionTitle>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
           <LineChartCard accent="blue" title="Recall@5 vs tool count" caption="Test split. Dashed line: the 0.85 target at 500 tools."
             data={recall} x="tool_count" xLabel="tools in corpus (N)" series={RECALL_SERIES} format={(v) => v.toFixed(2)} domain={[0, 1]} target={{ y: 0.85, label: 'target 0.85' }} />
           <LineChartCard accent="pink" title="Tool-context prompt size" caption="Tokens in the prompt for tool schemas: all N in the prompt vs. retrieved top-k."
@@ -129,8 +129,8 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="inline-block border-[3px] border-ink bg-ink px-3 py-1 text-sm font-bold tracking-widest text-white uppercase shadow-brut-sm">Tables</h2>
+      <section className="space-y-4">
+        <SectionTitle>Tables</SectionTitle>
         <Card title="Recall@5 by tool count (all configs)"><DataTable rows={t.recall5_by_tool_count ?? []} /></Card>
         <Card title="Ablation"><DataTable rows={t.ablation ?? []} /></Card>
         <Card title="Rerank tradeoff"><DataTable rows={t.rerank_tradeoff ?? []} /></Card>
@@ -139,7 +139,7 @@ export default function ResultsPage() {
 
       {data.report_md && (
         <Card title="Full report (results/REPORT.md)" accent="white">
-          <article className="prose-sm max-w-none space-y-3 text-sm [&_h1]:text-xl [&_h1]:font-semibold [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_table]:w-full [&_table]:text-xs [&_h1]:uppercase [&_h2]:uppercase [&_table]:border-[3px] [&_table]:border-ink [&_table]:font-mono [&_thead]:bg-ink [&_thead]:text-white [&_td]:border-t-2 [&_td]:border-ink [&_td]:px-2 [&_td]:py-1 [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_code]:border-2 [&_code]:border-ink [&_code]:bg-pop-yellow [&_code]:px-1 [&_code]:font-mono [&_a]:font-bold [&_a]:underline [&_a]:decoration-2 [&_img]:border-[3px] [&_img]:border-ink [&_ul]:list-disc [&_ul]:pl-5 [&_img]:max-w-full overflow-x-auto">
+          <article className="prose-sm max-w-none space-y-3 text-sm [&_h1]:text-xl [&_h1]:font-semibold [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:font-semibold [&_table]:w-full [&_table]:text-xs [&_table]:border [&_table]:border-edge [&_table]:font-mono [&_thead]:bg-canvas [&_thead]:text-muted [&_td]:border-t [&_td]:border-edge [&_td]:px-2 [&_td]:py-1 [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_code]:rounded-md [&_code]:border [&_code]:border-edge [&_code]:bg-canvas [&_code]:px-1 [&_code]:font-mono [&_a]:font-medium [&_a]:text-indigo-deep [&_a]:underline [&_img]:rounded-xl [&_img]:border [&_img]:border-edge [&_img]:shadow-elev-2 [&_ul]:list-disc [&_ul]:pl-5 [&_img]:max-w-full overflow-x-auto">
             <Markdown remarkPlugins={[remarkGfm]} urlTransform={(u) => u.replace(/^(\.\/)?figures\//, '/figures/')}>{data.report_md}</Markdown>
           </article>
         </Card>

@@ -7,7 +7,7 @@ export default function SearchPanel({ search, gt }: { search: SearchInfo; gt: st
   if (!search.per_search.length) {
     return (
       <Card title="Retrieved top-k" accent="green">
-        <p className="text-sm font-medium">The agent made no searches.</p>
+        <p className="text-sm text-muted">The agent made no searches.</p>
       </Card>
     )
   }
@@ -19,13 +19,13 @@ export default function SearchPanel({ search, gt }: { search: SearchInfo; gt: st
           return (
             <div key={i}>
               <div className="mb-2 text-sm">
-                <span className="font-bold">search {i + 1}: </span>
-                <em className="font-semibold">“{s.query}”</em>
-                <span className="font-bold"> · confidence {fmt.num(s.confidence)}</span>
+                <span className="font-semibold">search {i + 1}: </span>
+                <em className="text-ink">“{s.query}”</em>
+                <span className="text-muted"> · confidence {fmt.num(s.confidence)}</span>
               </div>
-              <div className="overflow-x-auto border-[3px] border-ink">
+              <div className="overflow-x-auto rounded-xl border border-edge shadow-elev-1">
                 <table className="w-full text-left font-mono text-xs tabular-nums">
-                  <thead className="bg-ink text-white">
+                  <thead className="bg-canvas text-muted">
                     <tr>
                       {gt && <th className="px-2 py-1.5">relevant</th>}
                       <th className="px-2 py-1.5">#</th>
@@ -40,10 +40,10 @@ export default function SearchPanel({ search, gt }: { search: SearchInfo; gt: st
                     {s.results.map((r, j) => {
                       const rel = gt?.includes(r.tool_id)
                       return (
-                        <tr key={r.tool_id} className={`border-t-2 border-ink ${rel ? 'bg-pop-green' : 'bg-white'}`}>
-                          {gt && <td className="px-2 py-1.5 font-bold">{rel ? '✓' : ''}</td>}
+                        <tr key={r.tool_id} className={`border-t border-edge ${rel ? 'bg-emerald-50' : 'bg-surface'}`}>
+                          {gt && <td className="px-2 py-1.5 font-semibold text-emerald-700">{rel ? '✓' : ''}</td>}
                           <td className="px-2 py-1.5">{j + 1}</td>
-                          <td className="px-2 py-1.5 font-bold">{r.tool_id}</td>
+                          <td className="px-2 py-1.5 font-semibold">{r.tool_id}</td>
                           <td className="px-2 py-1.5">{fmt.num(r.score)}</td>
                           {cols.map((c) => {
                             const v = r[c]
@@ -59,10 +59,10 @@ export default function SearchPanel({ search, gt }: { search: SearchInfo; gt: st
           )
         })}
         {search.reformulated.length > 0 && (
-          <p className="text-sm"><span className="font-bold">Fallback reformulations: </span><code className="border-2 border-ink bg-white px-1 font-mono">{JSON.stringify(search.reformulated)}</code></p>
+          <p className="text-sm"><span className="font-semibold">Fallback reformulations: </span><code className="layer-code">{JSON.stringify(search.reformulated)}</code></p>
         )}
         {search.subqueries.length > 0 && (
-          <p className="text-sm"><span className="font-bold">Decomposed into: </span><code className="border-2 border-ink bg-white px-1 font-mono">{JSON.stringify(search.subqueries)}</code></p>
+          <p className="text-sm"><span className="font-semibold">Decomposed into: </span><code className="layer-code">{JSON.stringify(search.subqueries)}</code></p>
         )}
       </div>
     </Card>
